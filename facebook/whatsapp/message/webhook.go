@@ -1,37 +1,40 @@
+/*
+ * see: https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/components
+ *
+ * the combined webhook payload type
+ * messages
+ * - check in entry.changes.value.messages.type for the type of message
+ * - check for status of messages in entry.changes.value.statuses
+ * - check for errors (for messages) in entry.changes.value.messages.errors
+ * errors
+ * - check in entry.changes.value.errors for the errors
+ */
 package messages
 
-import components "github.com/bitaminco/types/whatsapp/message/components"
+import components "github.com/bitaminco/types/facebook/whatsapp/message/components"
 
-// see: https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/components
 // webhook payload example
-// {
-//     "object": "whatsapp_business_account",
-//     "entry": [{
-//         "id": "WHATSAPP-BUSINESS-ACCOUNT-ID",
-//         "changes": [{
-//             "value": {
-//                 "messaging_product": "whatsapp",
-//                 "metadata": {
-//                     "display_phone_number": "PHONE-NUMBER",
-//                     "phone_number_id": "PHONE-NUMBER-ID"
-//                 },
-//                 "contacts": [{...}],
-//                 "errors": [{...}],
-//                 "messages": [{...}],
-//                 "statuses": [{...}]
-//             },
-//             "field": "messages"
-//         }]
-//     }]
-// }
-
-// the combined webhook payload type
-// messages
-// - check in entry.changes.value.messages.type for the type of message
-// - check for status of messages in entry.changes.value.statuses
-// - check for errors (for messages) in entry.changes.value.messages.errors
-// errors
-// - check in entry.changes.value.errors for the errors
+//
+//	{
+//	    "object": "whatsapp_business_account",
+//	    "entry": [{
+//	        "id": "WHATSAPP-BUSINESS-ACCOUNT-ID",
+//	        "changes": [{
+//	            "value": {
+//	                "messaging_product": "whatsapp",
+//	                "metadata": {
+//	                    "display_phone_number": "PHONE-NUMBER",
+//	                    "phone_number_id": "PHONE-NUMBER-ID"
+//	                },
+//	                "contacts": [{...}],
+//	                "errors": [{...}],
+//	                "messages": [{...}],
+//	                "statuses": [{...}]
+//	            },
+//	            "field": "messages"
+//	        }]
+//	    }]
+//	}
 type Webhook struct {
 	Object string         `json:"object,omitempty"`
 	Entry  []WebhookEntry `json:"entry,omitempty"`

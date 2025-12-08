@@ -3,7 +3,7 @@
  * not making use of pointers to check for nil values
  * as pointer management is less efficient
  */
-package typeswhatsappmessagecomponents
+package components
 
 // value - metadata
 type WHValueMetadata struct {

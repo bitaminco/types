@@ -12,7 +12,7 @@
  * JSON marshalling will include the dereferenced value of the
  * pointer if the pointer is not nil
  */
-package typeswhatsappmessagecomponents
+package components
 
 /*
  *

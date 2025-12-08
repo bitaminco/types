@@ -1,6 +1,6 @@
-package typeswhatsappmessagetemplate
+package messages
 
-import components "github.com/bitaminco/types/whatsapp/message/components"
+import components "github.com/bitaminco/types/facebook/whatsapp/message/components"
 
 /*
  * receive type to be sent to the frontend to draw incoming messages
@@ -11,14 +11,14 @@ import components "github.com/bitaminco/types/whatsapp/message/components"
  * the incoming message onto the webapp for the user to view
  * actual incoming messages are then consumed by the webhook type
  */
-type Receive struct {
-	WhatsAppBusinessAccountID string                      `json:"id"`
-	Metadata                  components.WHValueMetadata  `json:"metadata"`
-	Contacts                  []components.WHValueContact `json:"contacts"`
-	Messages                  []ReceiveMessage            `json:"messages"`
-	Status                    []components.WHValueStatus  `json:"statuses"`
+type IncomingMessagePayload struct {
+	WhatsAppBusinessAccountID string                       `json:"id"`
+	Metadata                  components.WHValueMetadata   `json:"metadata"`
+	Contacts                  []components.WHValueContact  `json:"contacts"`
+	Messages                  []IncomingMessagePayloadData `json:"messages"`
+	Status                    []components.WHValueStatus   `json:"statuses"`
 }
-type ReceiveMessage struct {
+type IncomingMessagePayloadData struct {
 	components.WHValueMessageBase
 	Context     components.WHValueMessageContext     `json:"context"`
 	Text        components.WHValueMessageText        `json:"text"`

@@ -1,13 +1,62 @@
+package waba
+
+import (
+	facebook "github.com/bitaminco/types/facebook"
+)
+
 /*
- * see: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components
- * see: https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates#Creating
- * see: https://developers.facebook.com/docs/whatsapp/business-management-api/authentication-templates/copy-code-button-authentication-templates
+ *
+ * template - fetch
  *
  */
-package typeswhatsappmessagecomponents
+
+// get a list of templates for a WhatsApp Business Account
+// see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api#get-version-waba-id-message-templates
+type TemplatesFetchResponse struct {
+	Data   []TemplateDetailsResponse `json:"data"`
+	Paging *facebook.Pagination      `json:"paging,omitempty"`
+}
+
+// response type for getting details of a single template
+// see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api#get-version-template-id
+type TemplateDetailsResponse struct {
+	TemplateID      string                    `json:"id"`
+	Name            string                    `json:"name"`
+	Language        string                    `json:"language"`
+	Status          string                    `json:"status"`
+	Category        string                    `json:"category"`
+	ParameterFormat string                    `json:"parameter_format"`
+	Components      []CreateComponentWithCard `json:"components"`
+}
+
+/*
+ *
+ * template - manage
+ *
+ */
+
+// template delete response
+// see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api#delete-version-waba-id-message-templates
+type TemplateDeleteResponse struct {
+	IsSuccess bool `json:"success"`
+}
+
+// template edit response
+type TemplateEditResponse struct {
+	IsSuccess        bool   `json:"success"`
+	WhatsappID       string `json:"id"`
+	TemplateName     string `json:"name"`
+	TemplateCategory string `json:"category"`
+}
+
+/*
+ *
+ * template - create
+ *
+ */
 
 // main type for creating a template
-type CreateTemplate struct {
+type TemplateCreateRequest struct {
 	CreateBase
 	Components []CreateComponentWithCard `json:"components,omitempty"`
 }
@@ -129,31 +178,26 @@ type CreateButtonSupportedApps struct {
 }
 
 /*
- *
- * create response
- *
- */
-
-/*
+ * template - create response
  * see: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components
  * see: https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates#Creating
  */
 
 // response from creating a template
-type CreateTemplateResponse struct {
-	CreateTemplateResponseSuccess
-	Error *CreateTemplateResponseError `json:"error,omitempty"`
+type TemplateCreateResponse struct {
+	TemplateCreateResponseSuccess
+	Error *TemplateCreateResponseError `json:"error,omitempty"`
 }
 
 // success response
-type CreateTemplateResponseSuccess struct {
+type TemplateCreateResponseSuccess struct {
 	WhatsappID string `json:"id"`
 	Status     string `json:"status"`
 	Category   string `json:"category"`
 }
 
 // error response
-type CreateTemplateResponseError struct {
+type TemplateCreateResponseError struct {
 	Message        string `json:"message"`
 	Type           string `json:"type"`
 	Code           int    `json:"code"`
