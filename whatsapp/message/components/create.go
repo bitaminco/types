@@ -1,0 +1,165 @@
+/*
+ * see: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components
+ * see: https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates#Creating
+ * see: https://developers.facebook.com/docs/whatsapp/business-management-api/authentication-templates/copy-code-button-authentication-templates
+ *
+ */
+package typeswhatsappmessagecomponents
+
+// main type for creating a template
+type CreateTemplate struct {
+	CreateBase
+	Components []CreateComponentWithCard `json:"components,omitempty"`
+}
+
+// base type for creating a template
+type CreateBase struct {
+	Name                       string                              `json:"name,omitempty"`
+	Category                   string                              `json:"category,omitempty"`
+	SubCategory                string                              `json:"sub_category,omitempty"`
+	AllowCategoryChange        bool                                `json:"allow_category_change,omitempty"`
+	ParameterFormat            string                              `json:"parameter_format,omitempty"`
+	Language                   string                              `json:"language,omitempty"`
+	MessageSendTTLSeconds      int                                 `json:"message_send_ttl_seconds,omitempty"`
+	LibraryTemplateName        string                              `json:"library_template_name,omitempty"`
+	LibraryTemplateButtonInput []CreateLibraryTemplateButtonInputs `json:"library_template_button_inputs,omitempty"`
+	LibraryTemplateBodyInputs  []CreateLibraryTemplateBodyInputs   `json:"library_template_body_inputs,omitempty"`
+}
+
+// component with card
+type CreateComponentWithCard struct {
+	CreateLibraryTemplateBodyInputs
+	Type             string            `json:"type,omitempty"`
+	Format           string            `json:"format,omitempty"`
+	Text             string            `json:"text,omitempty"`
+	Example          *Example          `json:"example,omitempty"`
+	LimitedTimeOffer *LimitedTimeOffer `json:"limited_time_offer,omitempty"`
+	Buttons          []CreateButton    `json:"buttons,omitempty"`
+	Cards            []CreateCard      `json:"cards,omitempty"`
+}
+
+// card
+type CreateCard struct {
+	Components []CreateComponentInCards `json:"components,omitempty"`
+}
+
+/*
+ * component without cards
+ * combined header, body, footer and button
+ * into a combined type to fit the WhatsApp API payload requirement
+ * for creating a template
+ * button types: QUICK_REPLY, URL, PHONE_NUMBER, OTP, MPM, CATALOG, FLOW, VOICE_CALL, APP
+ */
+type CreateComponentInCards struct {
+	Type             string            `json:"type,omitempty"`
+	Format           string            `json:"format,omitempty"`
+	Text             string            `json:"text,omitempty"`
+	Example          *Example          `json:"example,omitempty"`
+	LimitedTimeOffer *LimitedTimeOffer `json:"limited_time_offer,omitempty"`
+	Buttons          []CreateButton    `json:"buttons,omitempty"`
+}
+
+// example type for specifying example values for the template
+type Example struct {
+	HeaderText            []string                 `json:"header_text,omitempty"`
+	HeaderTextNamedParams []ExampleTextNamedParams `json:"header_text_named_params,omitempty"`
+	HeaderHandle          []string                 `json:"header_handle,omitempty"`
+	BodyText              [][]string               `json:"body_text,omitempty"`
+	BodyTextNamedParams   []ExampleTextNamedParams `json:"body_text_named_params,omitempty"`
+}
+type ExampleTextNamedParams struct {
+	ParamName string `json:"param_name,omitempty"`
+	Example   string `json:"example,omitempty"`
+}
+
+// limited time offer
+type LimitedTimeOffer struct {
+	Text          string `json:"text,omitempty"`
+	HasExpiration bool   `json:"has_expiration,omitempty"`
+}
+
+// template library body input
+// optional data during creation of a template from a library template
+// these are optional fields for the body component
+type CreateLibraryTemplateBodyInputs struct {
+	AddContactNumber          bool `json:"add_contact_number,omitempty"`
+	AddLearnMoreLink          bool `json:"add_learn_more_link,omitempty"`
+	AddSecurityRecommendation bool `json:"add_security_recommendation,omitempty"`
+	AddTrackPackageLink       bool `json:"add_track_package_link,omitempty"`
+	CodeExpirationMinutes     int  `json:"code_expiration_minutes,omitempty"`
+}
+
+// template library button input
+// optional data during creation of a template from a library template
+// these are optional fields for the button component.
+type CreateLibraryTemplateButtonInputs struct {
+	Type                 string                                           `json:"type,omitempty"`
+	Phone                string                                           `json:"phone_number,omitempty"`
+	URL                  *CreateLibraryTemplateButtonInputURL             `json:"url,omitempty"`
+	OTPType              string                                           `json:"otp_type,omitempty"`
+	ZeroTapTermsAccepted bool                                             `json:"zero_tap_terms_accepted,omitempty"`
+	SupportedApps        []CreateLibraryTemplateButtonInputsSupportedApps `json:"supported_apps,omitempty"`
+}
+type CreateLibraryTemplateButtonInputURL struct {
+	Base_URL         string `json:"url,omitempty"`
+	URLSuffixExample string `json:"url_suffix_example,omitempty"`
+}
+type CreateLibraryTemplateButtonInputsSupportedApps struct {
+	PackageName   string `json:"package_name,omitempty"`
+	SignatureHash string `json:"signature_hash,omitempty"`
+}
+
+// button
+type CreateButton struct {
+	Type                 string                      `json:"type,omitempty"`
+	Text                 string                      `json:"text,omitempty"`
+	PhoneNumber          string                      `json:"phone_number,omitempty"`
+	URL                  string                      `json:"url,omitempty"`
+	Example              []string                    `json:"example,omitempty"`
+	AutofillText         string                      `json:"autofill_text,omitempty"`
+	ZeroTapTermsAccepted bool                        `json:"zero_tap_terms_accepted,omitempty"`
+	OTPType              string                      `json:"otp_type,omitempty"`
+	PackageName          string                      `json:"package_name,omitempty"`
+	SignatureHash        string                      `json:"signature_hash,omitempty"`
+	SupportedApps        []CreateButtonSupportedApps `json:"supported_apps,omitempty"`
+}
+type CreateButtonSupportedApps struct {
+	PackageName   string `json:"package_name,omitempty"`
+	SignatureHash string `json:"signature_hash,omitempty"`
+}
+
+/*
+ *
+ * create response
+ *
+ */
+
+/*
+ * see: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components
+ * see: https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates#Creating
+ */
+
+// response from creating a template
+type CreateTemplateResponse struct {
+	CreateTemplateResponseSuccess
+	Error *CreateTemplateResponseError `json:"error,omitempty"`
+}
+
+// success response
+type CreateTemplateResponseSuccess struct {
+	WhatsappID string `json:"id"`
+	Status     string `json:"status"`
+	Category   string `json:"category"`
+}
+
+// error response
+type CreateTemplateResponseError struct {
+	Message        string `json:"message"`
+	Type           string `json:"type"`
+	Code           int    `json:"code"`
+	Subcode        int    `json:"subcode"`
+	IsTransient    bool   `json:"is_transient"`
+	ErrorUserTitle string `json:"error_user_title"`
+	ErrorUserMsg   string `json:"error_user_msg"`
+	FBtraceID      string `json:"fbtrace_id"`
+}
