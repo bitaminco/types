@@ -4,7 +4,7 @@ import "encoding/json"
 
 // see: https://developers.facebook.com/docs/marketing-api/reference/product-catalog#Reading
 // currently we only consume 'id' and 'name' from the response
-// reponse type for getting the list of catalogs
+// response type for getting the list of catalogs
 type CatalogsFetchResponse struct {
 	Data   []CatalogsFetchData `json:"data"`
 	Paging *Pagination         `json:"paging,omitempty"`

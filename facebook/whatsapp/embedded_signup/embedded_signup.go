@@ -34,3 +34,43 @@ type ESMessageEventData struct {
 	SessionID    string    `json:"session_id"`
 	Timestamp    time.Time `json:"timestamp"`
 }
+
+// #
+// # debug token response
+// #
+type ESDebugTokenResponse struct {
+	AppID               string           `json:"app_id"`
+	Type                string           `json:"type"`
+	Application         string           `json:"application"`
+	DataAccessExpiresAt int64            `json:"data_access_expires_at"`
+	ExpiresAt           int64            `json:"expires_at"`
+	IsValid             bool             `json:"is_valid"`
+	IssuedAt            int64            `json:"issued_at"`
+	Scopes              []string         `json:"scopes"`
+	GranularScopes      []GranularScopes `json:"granular_scopes"`
+	UserID              string           `json:"user_id"`
+}
+type GranularScopes struct {
+	Scope     string   `json:"scope"`
+	TargetIDs []string `json:"target_ids"`
+}
+
+// #
+// # get phone numbers
+// #
+type ESPhoneNumbersResponse struct {
+	ID                   string               `json:"id"`
+	VerifiedName         string               `json:"verified_name"`
+	DisplayPhoneNumber   string               `json:"display_phone_number"`
+	QualityRating        string               `json:"quality_rating"`
+	PlatformType         string               `json:"platform_type"`
+	Throughput           Throughput           `json:"throughput"`
+	LastOnboardTime      string               `json:"last_onboard_time"`
+	WebhookConfiguration WebhookConfiguration `json:"webhook_configuration"`
+}
+type Throughput struct {
+	Level string `json:"level"`
+}
+type WebhookConfiguration struct {
+	Application string `json:"application"`
+}

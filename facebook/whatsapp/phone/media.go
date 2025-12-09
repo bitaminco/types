@@ -9,5 +9,6 @@ type MediaUploadRequest struct {
 }
 
 type MediaUploadResponse struct {
-	ID string `json:"id"`
+	ID   string `json:"id"`
+	Hash string `json:"h,omitempty"`
 }

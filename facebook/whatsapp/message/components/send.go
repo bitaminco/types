@@ -26,7 +26,7 @@ type SendTemplate struct {
 	Template *SendTemplateObject `json:"template,omitempty"`
 }
 
-// template subcomponent
+// template sub-component
 type SendTemplateObject struct {
 	Name       string                   `json:"name,omitempty"`
 	Category   string                   `json:"category,omitempty"`
