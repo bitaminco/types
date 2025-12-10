@@ -273,7 +273,16 @@ type SendAction struct {
 	Parameters                 *SendActionParameters `json:"parameters,omitempty"`
 	Buttons                    []SendActionButtons   `json:"buttons,omitempty"`
 	Sections                   []SendSection         `json:"sections,omitempty"`
+	Cards                      []SendInteractiveCard `json:"cards,omitempty"`
 }
+type SendInteractiveCard struct {
+	CardIndex int         `json:"card_index,omitempty"`
+	Type      string      `json:"type,omitempty"`
+	Header    *SendHeader `json:"header,omitempty"`
+	Body      *SendBody   `json:"body,omitempty"`
+	Action    *SendAction `json:"action,omitempty"`
+}
+
 type SendActionParameters struct {
 	Country                    string                               `json:"country,omitempty"`
 	Values                     *SendActionAddressParameters         `json:"values,omitempty"`

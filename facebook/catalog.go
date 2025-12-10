@@ -10,8 +10,9 @@ type CatalogsFetchResponse struct {
 	Paging *Pagination         `json:"paging,omitempty"`
 }
 type CatalogsFetchData struct {
-	ID   string `json:"id,omitempty"`
-	Name string `json:"name,omitempty"`
+	ID       string          `json:"id,omitempty"`
+	Name     string          `json:"name,omitempty"`
+	Products json.RawMessage `json:"products,omitempty"`
 }
 
 // catalogproduct list: https://developers.facebook.com/docs/marketing-api/reference/product-catalog/products/
