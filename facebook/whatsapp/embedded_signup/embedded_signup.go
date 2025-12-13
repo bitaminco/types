@@ -19,6 +19,7 @@ type ESMessageEvent struct {
 }
 
 // data from the embedded signup event
+// or the error if failure/abandonment
 type ESMessageEventData struct {
 	PhoneNumberID string   `json:"phone_number_id"`
 	WABAID        string   `json:"waba_id"`
@@ -35,9 +36,7 @@ type ESMessageEventData struct {
 	Timestamp    time.Time `json:"timestamp"`
 }
 
-// #
-// # debug token response
-// #
+// debug token response
 type ESDebugTokenResponse struct {
 	AppID               string           `json:"app_id"`
 	Type                string           `json:"type"`
@@ -55,9 +54,7 @@ type GranularScopes struct {
 	TargetIDs []string `json:"target_ids"`
 }
 
-// #
-// # get phone numbers
-// #
+// get phone numbers
 type ESPhoneNumbersResponse struct {
 	ID                   string               `json:"id"`
 	VerifiedName         string               `json:"verified_name"`
