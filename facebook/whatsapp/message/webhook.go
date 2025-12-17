@@ -41,6 +41,7 @@ type Webhook struct {
 }
 type WebhookEntry struct {
 	WhatsAppBusinessAccountID string                `json:"id,omitempty"`
+	Time                      int64                 `json:"time,omitempty"`
 	Changes                   []WebhookEntryChanges `json:"changes,omitempty"`
 }
 type WebhookEntryChanges struct {
@@ -48,12 +49,33 @@ type WebhookEntryChanges struct {
 	Field string                    `json:"field,omitempty"`
 }
 type WebhookEntryChangesValue struct {
-	MessagingProduct string                            `json:"messaging_product,omitempty"`
-	Metadata         *components.WHValueMetadata       `json:"metadata,omitempty"`
-	Contacts         []components.WHValueContact       `json:"contacts,omitempty"`
-	Messages         []WebhookEntryChangesValueMessage `json:"messages,omitempty"`
-	Statuses         []components.WHValueStatus        `json:"statuses,omitempty"`
-	Errors           []components.WHValueError         `json:"errors,omitempty"`
+	MessagingProduct                 string                                   `json:"messaging_product,omitempty"`
+	Metadata                         *components.WHValueMetadata              `json:"metadata,omitempty"`
+	Contacts                         []components.WHValueContact              `json:"contacts,omitempty"`
+	Messages                         []WebhookEntryChangesValueMessage        `json:"messages,omitempty"`
+	Statuses                         []components.WHValueStatus               `json:"statuses,omitempty"`
+	Errors                           []components.WHValueError                `json:"errors,omitempty"`
+	Event                            string                                   `json:"event,omitempty"`
+	MessageTemplateID                int64                                    `json:"message_template_id,omitempty"`
+	MessageTemplateName              string                                   `json:"message_template_name,omitempty"`
+	MessageTemplateLanguage          string                                   `json:"message_template_language,omitempty"`
+	Reason                           string                                   `json:"reason,omitempty"`
+	MessageTemplateCategory          string                                   `json:"message_template_category,omitempty"`
+	PreviousQualityScore             string                                   `json:"previous_quality_score,omitempty"`
+	NewQualityScore                  string                                   `json:"new_quality_score,omitempty"`
+	DisableInfo                      *components.WHValueTemplateDisableInfo   `json:"disable_info,omitempty"`
+	OtherInfo                        *components.WHValueTemplateOtherInfo     `json:"other_info,omitempty"`
+	RejectionInfo                    *components.WHValueTemplateRejectionInfo `json:"rejection_info,omitempty"`
+	DisplayPhoneNumber               string                                   `json:"display_phone_number,omitempty"`
+	CurrentLimit                     string                                   `json:"current_limit,omitempty"`
+	PreviousCategory                 string                                   `json:"previous_category,omitempty"`
+	NewCategory                      string                                   `json:"new_category,omitempty"`
+	CorrectCategory                  string                                   `json:"correct_category,omitempty"`
+	CategoryUpdateTimestamp          int64                                    `json:"category_update_timestamp,omitempty"`
+	MaxDailyConversationPerPhone     int                                      `json:"max_daily_conversation_per_phone,omitempty"`
+	MaxDailyConversationsPerBusiness int                                      `json:"max_daily_conversations_per_business,omitempty"`
+	MaxPhoneNumbersPerBusiness       int                                      `json:"max_phone_numbers_per_business,omitempty"`
+	MaxPhoneNumbersPerWaba           int                                      `json:"max_phone_numbers_per_waba,omitempty"`
 }
 type WebhookEntryChangesValueMessage struct {
 	*components.WHValueMessageBase
@@ -72,6 +94,7 @@ type WebhookEntryChangesValueMessage struct {
 	Reaction    *components.WHValueMessageReaction    `json:"reaction,omitempty"`
 	Identity    *components.WHValueMessageIdentity    `json:"identity,omitempty"`
 	System      *components.WHValueMessageSystem      `json:"system,omitempty"`
+	Unsupported *components.WHValueMessageUnsupported `json:"unsupported,omitempty"`
 	Contacts    []components.WHValueMessageContact    `json:"contacts,omitempty"`
 	Errors      []components.WHValueMessageError      `json:"errors,omitempty"`
 }

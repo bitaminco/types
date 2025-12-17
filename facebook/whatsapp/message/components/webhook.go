@@ -61,6 +61,7 @@ type WHValueStatusPricing struct {
 	Billable     bool   `json:"billable,omitempty"`
 	Category     string `json:"category,omitempty"`
 	PricingModel string `json:"pricing_model,omitempty"`
+	Type         string `json:"type,omitempty"`
 }
 type WHValueStatusErrors struct {
 	Code      int                      `json:"code,omitempty"`
@@ -79,6 +80,7 @@ type WHValueMessageBase struct {
 	Type              string `json:"type,omitempty"`
 	From              string `json:"from,omitempty"`
 	Timestamp         string `json:"timestamp,omitempty"`
+	GroupID           string `json:"group_id,omitempty"`
 }
 
 /*
@@ -110,12 +112,16 @@ type WHValueMessageImage struct {
 	MimeType string `json:"mime_type,omitempty"`
 	SHA256   string `json:"sha256,omitempty"`
 	Caption  string `json:"caption,omitempty"`
+	URL      string `json:"url,omitempty"`
 }
 
 // value - message - audio
 type WHValueMessageAudio struct {
 	ID       string `json:"id,omitempty"`
 	MimeType string `json:"mime_type,omitempty"`
+	SHA256   string `json:"sha256,omitempty"`
+	URL      string `json:"url,omitempty"`
+	Voice    bool   `json:"voice,omitempty"`
 }
 
 // value - message - video
@@ -124,6 +130,7 @@ type WHValueMessageVideo struct {
 	MimeType string `json:"mime_type,omitempty"`
 	SHA256   string `json:"sha256,omitempty"`
 	Caption  string `json:"caption,omitempty"`
+	URL      string `json:"url,omitempty"`
 }
 
 // value - message - document
@@ -133,6 +140,7 @@ type WHValueMessageDocument struct {
 	Filename string `json:"filename,omitempty"`
 	SHA256   string `json:"sha256,omitempty"`
 	Caption  string `json:"caption,omitempty"`
+	URL      string `json:"url,omitempty"`
 }
 
 // value - message - sticker
@@ -141,6 +149,7 @@ type WHValueMessageSticker struct {
 	MimeType string `json:"mime_type,omitempty"`
 	SHA256   string `json:"sha256,omitempty"`
 	Animated bool   `json:"animated,omitempty"`
+	URL      string `json:"url,omitempty"`
 }
 
 // value - message - location
@@ -149,6 +158,7 @@ type WHValueMessageLocation struct {
 	Longitude float64 `json:"longitude,omitempty"`
 	Name      string  `json:"name,omitempty"`
 	Address   string  `json:"address,omitempty"`
+	URL       string  `json:"url,omitempty"`
 }
 
 // value - message - button
@@ -254,16 +264,20 @@ type WHValueMessageOrderProductItems struct {
  * ctwa_clid: ID of the ad that redirected to WhatsApp
  */
 type WHValueMessageReferral struct {
-	SourceID     string `json:"source_id,omitempty"`
-	SourceType   string `json:"source_type,omitempty"`
-	SourceURL    string `json:"source_url,omitempty"`
-	Headline     string `json:"headline,omitempty"`
-	Body         string `json:"body,omitempty"`
-	MediaType    string `json:"media_type,omitempty"`
-	ImageURL     string `json:"image_url,omitempty"`
-	VideoURL     string `json:"video_url,omitempty"`
-	ThumbnailURL string `json:"thumbnail_url,omitempty"`
-	CTWACLID     string `json:"ctwa_clid,omitempty"`
+	SourceID       string                                `json:"source_id,omitempty"`
+	SourceType     string                                `json:"source_type,omitempty"`
+	SourceURL      string                                `json:"source_url,omitempty"`
+	Headline       string                                `json:"headline,omitempty"`
+	Body           string                                `json:"body,omitempty"`
+	MediaType      string                                `json:"media_type,omitempty"`
+	ImageURL       string                                `json:"image_url,omitempty"`
+	VideoURL       string                                `json:"video_url,omitempty"`
+	ThumbnailURL   string                                `json:"thumbnail_url,omitempty"`
+	CTWACLID       string                                `json:"ctwa_clid,omitempty"`
+	WelcomeMessage *WHValueMessageReferralWelcomeMessage `json:"welcome_message,omitempty"`
+}
+type WHValueMessageReferralWelcomeMessage struct {
+	Text string `json:"text,omitempty"`
 }
 
 // value - message - reaction
@@ -301,7 +315,37 @@ type WHValueMessageError struct {
 	Message   string                   `json:"message,omitempty"`
 	Details   string                   `json:"details,omitempty"`
 	ErrorData *WHValueMessageErrorData `json:"error_data,omitempty"`
+	Href      string                   `json:"href,omitempty"`
 }
 type WHValueMessageErrorData struct {
 	Details string `json:"details,omitempty"`
+}
+
+/*
+ * template updates
+ */
+// template disable info
+// only included if template disabled
+type WHValueTemplateDisableInfo struct {
+	DisableDate string `json:"disable_date,omitempty"`
+}
+
+// template other info
+// only included if template locked or unlocked
+type WHValueTemplateOtherInfo struct {
+	Title       string `json:"title,omitempty"`
+	Description string `json:"description,omitempty"`
+}
+
+// template rejection info
+// only included if template rejected with INVALID_FORMAT reason
+type WHValueTemplateRejectionInfo struct {
+	Reason         string `json:"reason,omitempty"`
+	Recommendation string `json:"recommendation,omitempty"`
+}
+
+// value - message - unsupported
+// when a message type is not supported by the API
+type WHValueMessageUnsupported struct {
+	Type string `json:"type,omitempty"`
 }
