@@ -15,6 +15,7 @@ type WHValueMetadata struct {
 type WHValueContact struct {
 	CustomerWhatsAppID string                 `json:"wa_id,omitempty"`
 	UserID             string                 `json:"user_id,omitempty"`
+	IdentityHash       string                 `json:"identity_key_hash,omitempty"`
 	Profile            *WHValueContactProfile `json:"profile,omitempty"`
 }
 type WHValueContactProfile struct {
