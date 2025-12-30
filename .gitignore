@@ -1,2 +1,43 @@
-# vscode
+# editors
 .vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# workspace
+go.work
+go.work.sum
+
+# dependency
+vendor/
+
+# output
+bin/
+dist/
+out/
+
+# environment
+.env
+.env.*
+*.local
+
+# os generated
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# debug
+*.log
+debug/
+*.prof
