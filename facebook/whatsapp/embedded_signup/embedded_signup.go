@@ -21,19 +21,19 @@ type ESMessageEvent struct {
 // data from the embedded signup event
 // or the error if failure/abandonment
 type ESMessageEventData struct {
-	PhoneNumberID string   `json:"phone_number_id"`
-	WABAID        string   `json:"waba_id"`
-	BusinessID    string   `json:"business_id"`
-	AdAccountIDs  []string `json:"ad_account_ids"`
-	PageIDs       []string `json:"page_ids"`
-	DatasetIDs    []string `json:"dataset_ids"`
-	// abandonment
-	CurrentStep string `json:"current_step"`
-	// failure
-	ErrorMessage string    `json:"error_message"`
-	ErrorID      string    `json:"error_id"`
-	SessionID    string    `json:"session_id"`
-	Timestamp    time.Time `json:"timestamp"`
+	PhoneNumberID       string    `json:"phone_number_id"`
+	WABAID              string    `json:"waba_id"`
+	BusinessID          string    `json:"business_id"`
+	CurrentStep         string    `json:"current_step"`  // abandonment
+	ErrorMessage        string    `json:"error_message"` // failure
+	ErrorID             string    `json:"error_id"`
+	SessionID           string    `json:"session_id"`
+	Timestamp           time.Time `json:"timestamp"`
+	AdAccountIDs        []string  `json:"ad_account_ids"`
+	PageIDs             []string  `json:"page_ids"`
+	DatasetIDs          []string  `json:"dataset_ids"`
+	CatalogIDs          []string  `json:"catalog_ids"`
+	InstagramAccountIDs []string  `json:"instagram_account_ids"`
 }
 
 // debug token response
@@ -41,13 +41,13 @@ type ESDebugTokenResponse struct {
 	AppID               string           `json:"app_id"`
 	Type                string           `json:"type"`
 	Application         string           `json:"application"`
+	UserID              string           `json:"user_id"`
 	DataAccessExpiresAt int64            `json:"data_access_expires_at"`
 	ExpiresAt           int64            `json:"expires_at"`
-	IsValid             bool             `json:"is_valid"`
 	IssuedAt            int64            `json:"issued_at"`
+	IsValid             bool             `json:"is_valid"`
 	Scopes              []string         `json:"scopes"`
 	GranularScopes      []GranularScopes `json:"granular_scopes"`
-	UserID              string           `json:"user_id"`
 }
 type GranularScopes struct {
 	Scope     string   `json:"scope"`
@@ -61,8 +61,8 @@ type ESPhoneNumbersResponse struct {
 	DisplayPhoneNumber   string               `json:"display_phone_number"`
 	QualityRating        string               `json:"quality_rating"`
 	PlatformType         string               `json:"platform_type"`
-	Throughput           Throughput           `json:"throughput"`
 	LastOnboardTime      string               `json:"last_onboard_time"`
+	Throughput           Throughput           `json:"throughput"`
 	WebhookConfiguration WebhookConfiguration `json:"webhook_configuration"`
 }
 type Throughput struct {
