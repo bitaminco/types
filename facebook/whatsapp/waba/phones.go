@@ -31,7 +31,7 @@ type PhoneNumber struct {
 	CodeVerificationStatus                string                   `json:"code_verification_status,omitempty"`
 	QualityRating                         string                   `json:"quality_rating"`
 	WhatsappBusinessManagerMessagingLimit string                   `json:"whatsapp_business_manager_messaging_limit,omitempty"`
-	LastOnboardTime                       string                   `json:"last_onboard_time,omitempty"`
+	LastOnboardedTime                     string                   `json:"last_onboarded_time,omitempty"`
 	IsOfficialBusinessAccount             bool                     `json:"is_official_business_account,omitempty"`
 	OfficialBusinessAccount               *OfficialBusinessAccount `json:"official_business_account"`
 	Throughput                            *Throughput              `json:"throughput"`

@@ -34,13 +34,6 @@ type TemplateDetailsResponse struct {
  * template - manage
  *
  */
-
-// template delete response
-// see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api#delete-version-waba-id-message-templates
-type TemplateDeleteResponse struct {
-	IsSuccess bool `json:"success"`
-}
-
 // template edit response
 type TemplateEditResponse struct {
 	IsSuccess        bool   `json:"success"`

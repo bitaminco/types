@@ -22,8 +22,8 @@ type ESMessageEventData struct {
 	PhoneNumberID       string   `json:"phone_number_id"`
 	WABAID              string   `json:"waba_id"`
 	BusinessID          string   `json:"business_id"`
-	CurrentStep         string   `json:"current_step"`	// abandonment
-	Timestamp           string   `json:"timestamp"`		// failure
+	CurrentStep         string   `json:"current_step"` // abandonment
+	Timestamp           string   `json:"timestamp"`    // failure
 	ErrorMessage        string   `json:"error_message"`
 	ErrorID             string   `json:"error_id"`
 	SessionID           string   `json:"session_id"`
@@ -60,7 +60,7 @@ type ESPhoneNumbersResponse struct {
 	DisplayPhoneNumber   string               `json:"display_phone_number"`
 	QualityRating        string               `json:"quality_rating"`
 	PlatformType         string               `json:"platform_type"`
-	LastOnboardTime      string               `json:"last_onboard_time"`
+	LastOnboardedTime    string               `json:"last_onboarded_time"`
 	Throughput           Throughput           `json:"throughput"`
 	WebhookConfiguration WebhookConfiguration `json:"webhook_configuration"`
 }
