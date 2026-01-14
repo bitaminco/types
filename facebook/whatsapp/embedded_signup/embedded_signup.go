@@ -7,8 +7,6 @@
 
 package es
 
-import "time"
-
 // data from the completion of the event
 // or the error if failure/abandonment
 type ESMessageEvent struct {
@@ -21,19 +19,20 @@ type ESMessageEvent struct {
 // data from the embedded signup event
 // or the error if failure/abandonment
 type ESMessageEventData struct {
-	PhoneNumberID       string    `json:"phone_number_id"`
-	WABAID              string    `json:"waba_id"`
-	BusinessID          string    `json:"business_id"`
-	CurrentStep         string    `json:"current_step"`  // abandonment
-	ErrorMessage        string    `json:"error_message"` // failure
-	ErrorID             string    `json:"error_id"`
-	SessionID           string    `json:"session_id"`
-	Timestamp           time.Time `json:"timestamp"`
-	AdAccountIDs        []string  `json:"ad_account_ids"`
-	PageIDs             []string  `json:"page_ids"`
-	DatasetIDs          []string  `json:"dataset_ids"`
-	CatalogIDs          []string  `json:"catalog_ids"`
-	InstagramAccountIDs []string  `json:"instagram_account_ids"`
+	PhoneNumberID       string   `json:"phone_number_id"`
+	WABAID              string   `json:"waba_id"`
+	BusinessID          string   `json:"business_id"`
+	CurrentStep         string   `json:"current_step"`	// abandonment
+	Timestamp           string   `json:"timestamp"`		// failure
+	ErrorMessage        string   `json:"error_message"`
+	ErrorID             string   `json:"error_id"`
+	SessionID           string   `json:"session_id"`
+	ErrorCode           int      `json:"error_code"`
+	AdAccountIDs        []string `json:"ad_account_ids"`
+	PageIDs             []string `json:"page_ids"`
+	DatasetIDs          []string `json:"dataset_ids"`
+	CatalogIDs          []string `json:"catalog_ids"`
+	InstagramAccountIDs []string `json:"instagram_account_ids"`
 }
 
 // debug token response
