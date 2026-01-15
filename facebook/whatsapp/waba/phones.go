@@ -33,6 +33,7 @@ type PhoneNumber struct {
 	WhatsappBusinessManagerMessagingLimit string                   `json:"whatsapp_business_manager_messaging_limit,omitempty"`
 	LastOnboardedTime                     string                   `json:"last_onboarded_time,omitempty"`
 	IsOfficialBusinessAccount             bool                     `json:"is_official_business_account,omitempty"`
+	IsOnBizApp                            bool                     `json:"is_on_biz_app,omitempty"`
 	OfficialBusinessAccount               *OfficialBusinessAccount `json:"official_business_account"`
 	Throughput                            *Throughput              `json:"throughput"`
 	WebhookConfiguration                  *WebhookConfiguration    `json:"webhook_configuration"`
