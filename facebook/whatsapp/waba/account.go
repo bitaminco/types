@@ -16,18 +16,18 @@ import (
 // business account details
 type WabaAccountFetchResponse struct {
 	Data   []WabaAccount        `json:"data"`
-	Paging *facebook.Pagination `json:"paging,omitempty"`
+	Paging *facebook.Pagination `json:"paging"`
 }
 type WabaAccount struct {
 	ID                         string                  `json:"id"`
-	Name                       string                  `json:"name,omitempty"`
-	AccountReviewStatus        string                  `json:"account_review_status,omitempty"`
-	Currency                   string                  `json:"currency,omitempty"`
-	Country                    string                  `json:"country,omitempty"`
-	TimezoneID                 string                  `json:"timezone_id,omitempty"`
-	BusinessVerificationStatus string                  `json:"business_verification_status,omitempty"`
-	OnBehalfOfBusinessInfo     *OnBehalfOfBusinessInfo `json:"on_behalf_of_business_info,omitempty"`
-	SubscribedApps             *SubscribedApps         `json:"subscribed_apps,omitempty"`
+	Name                       string                  `json:"name"`
+	AccountReviewStatus        string                  `json:"account_review_status"`
+	Currency                   string                  `json:"currency"`
+	Country                    string                  `json:"country"`
+	TimezoneID                 string                  `json:"timezone_id"`
+	BusinessVerificationStatus string                  `json:"business_verification_status"`
+	OnBehalfOfBusinessInfo     *OnBehalfOfBusinessInfo `json:"on_behalf_of_business_info"`
+	SubscribedApps             *SubscribedApps         `json:"subscribed_apps"`
 }
 type OnBehalfOfBusinessInfo struct {
 	ID     string `json:"id"`

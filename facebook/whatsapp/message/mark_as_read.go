@@ -22,7 +22,7 @@ type ReadReceiptRequest struct {
 	MessagingProduct  string           `json:"messaging_product"`
 	Status            string           `json:"status"`
 	WhatsAppMessageID string           `json:"message_id"`
-	TypingIndicator   *TypingIndicator `json:"typing_indicator,omitempty"`
+	TypingIndicator   *TypingIndicator `json:"typing_indicator"`
 }
 type TypingIndicator struct {
 	Type string `json:"type"`

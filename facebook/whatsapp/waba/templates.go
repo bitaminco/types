@@ -14,7 +14,7 @@ import (
 // see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api#get-version-waba-id-message-templates
 type TemplatesFetchResponse struct {
 	Data   []TemplateDetailsResponse `json:"data"`
-	Paging *facebook.Pagination      `json:"paging,omitempty"`
+	Paging *facebook.Pagination      `json:"paging"`
 }
 
 // response type for getting details of a single template
@@ -51,38 +51,38 @@ type TemplateEditResponse struct {
 // main type for creating a template
 type TemplateCreateRequest struct {
 	CreateBase
-	Components []CreateComponentWithCard `json:"components,omitempty"`
+	Components []CreateComponentWithCard `json:"components"`
 }
 
 // base type for creating a template
 type CreateBase struct {
-	Name                       string                              `json:"name,omitempty"`
-	Category                   string                              `json:"category,omitempty"`
-	SubCategory                string                              `json:"sub_category,omitempty"`
-	AllowCategoryChange        bool                                `json:"allow_category_change,omitempty"`
-	ParameterFormat            string                              `json:"parameter_format,omitempty"`
-	Language                   string                              `json:"language,omitempty"`
-	MessageSendTTLSeconds      int                                 `json:"message_send_ttl_seconds,omitempty"`
-	LibraryTemplateName        string                              `json:"library_template_name,omitempty"`
-	LibraryTemplateButtonInput []CreateLibraryTemplateButtonInputs `json:"library_template_button_inputs,omitempty"`
-	LibraryTemplateBodyInputs  []CreateLibraryTemplateBodyInputs   `json:"library_template_body_inputs,omitempty"`
+	Name                       string                              `json:"name"`
+	Category                   string                              `json:"category"`
+	SubCategory                string                              `json:"sub_category"`
+	AllowCategoryChange        bool                                `json:"allow_category_change"`
+	ParameterFormat            string                              `json:"parameter_format"`
+	Language                   string                              `json:"language"`
+	MessageSendTTLSeconds      int                                 `json:"message_send_ttl_seconds"`
+	LibraryTemplateName        string                              `json:"library_template_name"`
+	LibraryTemplateButtonInput []CreateLibraryTemplateButtonInputs `json:"library_template_button_inputs"`
+	LibraryTemplateBodyInputs  []CreateLibraryTemplateBodyInputs   `json:"library_template_body_inputs"`
 }
 
 // component with card
 type CreateComponentWithCard struct {
 	CreateLibraryTemplateBodyInputs
-	Type             string            `json:"type,omitempty"`
-	Format           string            `json:"format,omitempty"`
-	Text             string            `json:"text,omitempty"`
-	Example          *Example          `json:"example,omitempty"`
-	LimitedTimeOffer *LimitedTimeOffer `json:"limited_time_offer,omitempty"`
-	Buttons          []CreateButton    `json:"buttons,omitempty"`
-	Cards            []CreateCard      `json:"cards,omitempty"`
+	Type             string            `json:"type"`
+	Format           string            `json:"format"`
+	Text             string            `json:"text"`
+	Example          *Example          `json:"example"`
+	LimitedTimeOffer *LimitedTimeOffer `json:"limited_time_offer"`
+	Buttons          []CreateButton    `json:"buttons"`
+	Cards            []CreateCard      `json:"cards"`
 }
 
 // card
 type CreateCard struct {
-	Components []CreateComponentInCards `json:"components,omitempty"`
+	Components []CreateComponentInCards `json:"components"`
 }
 
 /*
@@ -93,81 +93,81 @@ type CreateCard struct {
  * button types: QUICK_REPLY, URL, PHONE_NUMBER, OTP, MPM, CATALOG, FLOW, VOICE_CALL, APP
  */
 type CreateComponentInCards struct {
-	Type             string            `json:"type,omitempty"`
-	Format           string            `json:"format,omitempty"`
-	Text             string            `json:"text,omitempty"`
-	Example          *Example          `json:"example,omitempty"`
-	LimitedTimeOffer *LimitedTimeOffer `json:"limited_time_offer,omitempty"`
-	Buttons          []CreateButton    `json:"buttons,omitempty"`
+	Type             string            `json:"type"`
+	Format           string            `json:"format"`
+	Text             string            `json:"text"`
+	Example          *Example          `json:"example"`
+	LimitedTimeOffer *LimitedTimeOffer `json:"limited_time_offer"`
+	Buttons          []CreateButton    `json:"buttons"`
 }
 
 // example type for specifying example values for the template
 type Example struct {
-	HeaderText            []string                 `json:"header_text,omitempty"`
-	HeaderTextNamedParams []ExampleTextNamedParams `json:"header_text_named_params,omitempty"`
-	HeaderHandle          []string                 `json:"header_handle,omitempty"`
-	BodyText              [][]string               `json:"body_text,omitempty"`
-	BodyTextNamedParams   []ExampleTextNamedParams `json:"body_text_named_params,omitempty"`
+	HeaderText            []string                 `json:"header_text"`
+	HeaderTextNamedParams []ExampleTextNamedParams `json:"header_text_named_params"`
+	HeaderHandle          []string                 `json:"header_handle"`
+	BodyText              [][]string               `json:"body_text"`
+	BodyTextNamedParams   []ExampleTextNamedParams `json:"body_text_named_params"`
 }
 type ExampleTextNamedParams struct {
-	ParamName string `json:"param_name,omitempty"`
-	Example   string `json:"example,omitempty"`
+	ParamName string `json:"param_name"`
+	Example   string `json:"example"`
 }
 
 // limited time offer
 type LimitedTimeOffer struct {
-	Text          string `json:"text,omitempty"`
-	HasExpiration bool   `json:"has_expiration,omitempty"`
+	Text          string `json:"text"`
+	HasExpiration bool   `json:"has_expiration"`
 }
 
 // template library body input
 // optional data during creation of a template from a library template
 // these are optional fields for the body component
 type CreateLibraryTemplateBodyInputs struct {
-	AddContactNumber          bool `json:"add_contact_number,omitempty"`
-	AddLearnMoreLink          bool `json:"add_learn_more_link,omitempty"`
-	AddSecurityRecommendation bool `json:"add_security_recommendation,omitempty"`
-	AddTrackPackageLink       bool `json:"add_track_package_link,omitempty"`
-	CodeExpirationMinutes     int  `json:"code_expiration_minutes,omitempty"`
+	AddContactNumber          bool `json:"add_contact_number"`
+	AddLearnMoreLink          bool `json:"add_learn_more_link"`
+	AddSecurityRecommendation bool `json:"add_security_recommendation"`
+	AddTrackPackageLink       bool `json:"add_track_package_link"`
+	CodeExpirationMinutes     int  `json:"code_expiration_minutes"`
 }
 
 // template library button input
 // optional data during creation of a template from a library template
 // these are optional fields for the button component.
 type CreateLibraryTemplateButtonInputs struct {
-	Type                 string                                           `json:"type,omitempty"`
-	Phone                string                                           `json:"phone_number,omitempty"`
-	URL                  *CreateLibraryTemplateButtonInputURL             `json:"url,omitempty"`
-	OTPType              string                                           `json:"otp_type,omitempty"`
-	ZeroTapTermsAccepted bool                                             `json:"zero_tap_terms_accepted,omitempty"`
-	SupportedApps        []CreateLibraryTemplateButtonInputsSupportedApps `json:"supported_apps,omitempty"`
+	Type                 string                                           `json:"type"`
+	Phone                string                                           `json:"phone_number"`
+	URL                  *CreateLibraryTemplateButtonInputURL             `json:"url"`
+	OTPType              string                                           `json:"otp_type"`
+	ZeroTapTermsAccepted bool                                             `json:"zero_tap_terms_accepted"`
+	SupportedApps        []CreateLibraryTemplateButtonInputsSupportedApps `json:"supported_apps"`
 }
 type CreateLibraryTemplateButtonInputURL struct {
-	Base_URL         string `json:"url,omitempty"`
-	URLSuffixExample string `json:"url_suffix_example,omitempty"`
+	Base_URL         string `json:"url"`
+	URLSuffixExample string `json:"url_suffix_example"`
 }
 type CreateLibraryTemplateButtonInputsSupportedApps struct {
-	PackageName   string `json:"package_name,omitempty"`
-	SignatureHash string `json:"signature_hash,omitempty"`
+	PackageName   string `json:"package_name"`
+	SignatureHash string `json:"signature_hash"`
 }
 
 // button
 type CreateButton struct {
-	Type                 string                      `json:"type,omitempty"`
-	Text                 string                      `json:"text,omitempty"`
-	PhoneNumber          string                      `json:"phone_number,omitempty"`
-	URL                  string                      `json:"url,omitempty"`
-	Example              []string                    `json:"example,omitempty"`
-	AutofillText         string                      `json:"autofill_text,omitempty"`
-	ZeroTapTermsAccepted bool                        `json:"zero_tap_terms_accepted,omitempty"`
-	OTPType              string                      `json:"otp_type,omitempty"`
-	PackageName          string                      `json:"package_name,omitempty"`
-	SignatureHash        string                      `json:"signature_hash,omitempty"`
-	SupportedApps        []CreateButtonSupportedApps `json:"supported_apps,omitempty"`
+	Type                 string                      `json:"type"`
+	Text                 string                      `json:"text"`
+	PhoneNumber          string                      `json:"phone_number"`
+	URL                  string                      `json:"url"`
+	Example              []string                    `json:"example"`
+	AutofillText         string                      `json:"autofill_text"`
+	ZeroTapTermsAccepted bool                        `json:"zero_tap_terms_accepted"`
+	OTPType              string                      `json:"otp_type"`
+	PackageName          string                      `json:"package_name"`
+	SignatureHash        string                      `json:"signature_hash"`
+	SupportedApps        []CreateButtonSupportedApps `json:"supported_apps"`
 }
 type CreateButtonSupportedApps struct {
-	PackageName   string `json:"package_name,omitempty"`
-	SignatureHash string `json:"signature_hash,omitempty"`
+	PackageName   string `json:"package_name"`
+	SignatureHash string `json:"signature_hash"`
 }
 
 /*
@@ -179,7 +179,7 @@ type CreateButtonSupportedApps struct {
 // response from creating a template
 type TemplateCreateResponse struct {
 	TemplateCreateResponseSuccess
-	Error *TemplateCreateResponseError `json:"error,omitempty"`
+	Error *TemplateCreateResponseError `json:"error"`
 }
 
 // success response

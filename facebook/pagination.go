@@ -5,11 +5,11 @@
 package facebook
 
 type Pagination struct {
-	Cursors  PaginationCursors `json:"cursors,omitempty"`
-	Next     string            `json:"next,omitempty"`
-	Previous string            `json:"previous,omitempty"`
+	Cursors  PaginationCursors `json:"cursors"`
+	Next     string            `json:"next"`
+	Previous string            `json:"previous"`
 }
 type PaginationCursors struct {
-	Before string `json:"before,omitempty"`
-	After  string `json:"after,omitempty"`
+	Before string `json:"before"`
+	After  string `json:"after"`
 }

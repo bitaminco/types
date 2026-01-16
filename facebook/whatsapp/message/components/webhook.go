@@ -7,30 +7,30 @@ package components
 
 // value - metadata
 type WHValueMetadata struct {
-	WhatsAppDisplayPhoneNumber string `json:"display_phone_number,omitempty"`
-	PhoneNumberID              string `json:"phone_number_id,omitempty"`
+	WhatsAppDisplayPhoneNumber string `json:"display_phone_number"`
+	PhoneNumberID              string `json:"phone_number_id"`
 }
 
 // value - contact
 type WHValueContact struct {
-	CustomerWhatsAppID string                 `json:"wa_id,omitempty"`
-	UserID             string                 `json:"user_id,omitempty"`
-	IdentityHash       string                 `json:"identity_key_hash,omitempty"`
-	Profile            *WHValueContactProfile `json:"profile,omitempty"`
+	CustomerWhatsAppID string                 `json:"wa_id"`
+	UserID             string                 `json:"user_id"`
+	IdentityHash       string                 `json:"identity_key_hash"`
+	Profile            *WHValueContactProfile `json:"profile"`
 }
 type WHValueContactProfile struct {
-	Name string `json:"name,omitempty"`
+	Name string `json:"name"`
 }
 
 // value - error
 type WHValueError struct {
-	Code      int               `json:"code,omitempty"`
-	Title     string            `json:"title,omitempty"`
-	Message   string            `json:"message,omitempty"`
-	ErrorData *WHValueErrorData `json:"error_data,omitempty"`
+	Code      int               `json:"code"`
+	Title     string            `json:"title"`
+	Message   string            `json:"message"`
+	ErrorData *WHValueErrorData `json:"error_data"`
 }
 type WHValueErrorData struct {
-	Details string `json:"details,omitempty"`
+	Details string `json:"details"`
 }
 
 /*
@@ -41,47 +41,47 @@ type WHValueErrorData struct {
  * sent by a business that is subscribed to the webhooks
  */
 type WHValueStatus struct {
-	WhatsAppMessageID     string                     `json:"id,omitempty"`
-	CustomerWhatsAppID    string                     `json:"recipient_id,omitempty"`
-	BizOpaqueCallbackData string                     `json:"biz_opaque_callback_data,omitempty"`
-	Status                string                     `json:"status,omitempty"`
-	Timestamp             string                     `json:"timestamp,omitempty"`
-	Conversation          *WHValueStatusConversation `json:"conversation,omitempty"`
-	Pricing               *WHValueStatusPricing      `json:"pricing,omitempty"`
-	Errors                []WHValueStatusErrors      `json:"errors,omitempty"`
+	WhatsAppMessageID     string                     `json:"id"`
+	CustomerWhatsAppID    string                     `json:"recipient_id"`
+	BizOpaqueCallbackData string                     `json:"biz_opaque_callback_data"`
+	Status                string                     `json:"status"`
+	Timestamp             string                     `json:"timestamp"`
+	Conversation          *WHValueStatusConversation `json:"conversation"`
+	Pricing               *WHValueStatusPricing      `json:"pricing"`
+	Errors                []WHValueStatusErrors      `json:"errors"`
 }
 type WHValueStatusConversation struct {
-	ID                  string                           `json:"id,omitempty"`
-	ExpirationTimestamp string                           `json:"expiration_timestamp,omitempty"`
-	Origin              *WHValueStatusConversationOrigin `json:"origin,omitempty"`
+	ID                  string                           `json:"id"`
+	ExpirationTimestamp string                           `json:"expiration_timestamp"`
+	Origin              *WHValueStatusConversationOrigin `json:"origin"`
 }
 type WHValueStatusConversationOrigin struct {
-	Type string `json:"type,omitempty"`
+	Type string `json:"type"`
 }
 type WHValueStatusPricing struct {
-	Billable     bool   `json:"billable,omitempty"`
-	Category     string `json:"category,omitempty"`
-	PricingModel string `json:"pricing_model,omitempty"`
-	Type         string `json:"type,omitempty"`
+	Billable     bool   `json:"billable"`
+	Category     string `json:"category"`
+	PricingModel string `json:"pricing_model"`
+	Type         string `json:"type"`
 }
 type WHValueStatusErrors struct {
-	Code      int                      `json:"code,omitempty"`
-	Title     string                   `json:"title,omitempty"`
-	Message   string                   `json:"message,omitempty"`
-	ErrorData *WHValueStatusErrorsData `json:"error_data,omitempty"`
-	Href      string                   `json:"href,omitempty"`
+	Code      int                      `json:"code"`
+	Title     string                   `json:"title"`
+	Message   string                   `json:"message"`
+	ErrorData *WHValueStatusErrorsData `json:"error_data"`
+	Href      string                   `json:"href"`
 }
 type WHValueStatusErrorsData struct {
-	Details string `json:"details,omitempty"`
+	Details string `json:"details"`
 }
 
 // value - message
 type WHValueMessageBase struct {
-	WhatsAppMessageID string `json:"id,omitempty"`
-	Type              string `json:"type,omitempty"`
-	From              string `json:"from,omitempty"`
-	Timestamp         string `json:"timestamp,omitempty"`
-	GroupID           string `json:"group_id,omitempty"`
+	WhatsAppMessageID string `json:"id"`
+	Type              string `json:"type"`
+	From              string `json:"from"`
+	Timestamp         string `json:"timestamp"`
+	GroupID           string `json:"group_id"`
 }
 
 /*
@@ -91,163 +91,163 @@ type WHValueMessageBase struct {
  * details page to send you the message
  */
 type WHValueMessageContext struct {
-	Forwarded           bool                                  `json:"forwarded,omitempty"`
-	FrequentlyForwarded bool                                  `json:"frequently_forwarded,omitempty"`
-	From                string                                `json:"from,omitempty"`
-	WhatsAppMessageID   string                                `json:"id,omitempty"`
-	ReferredProduct     *WHValueMessageContextReferredProduct `json:"referred_product,omitempty"`
+	Forwarded           bool                                  `json:"forwarded"`
+	FrequentlyForwarded bool                                  `json:"frequently_forwarded"`
+	From                string                                `json:"from"`
+	WhatsAppMessageID   string                                `json:"id"`
+	ReferredProduct     *WHValueMessageContextReferredProduct `json:"referred_product"`
 }
 type WHValueMessageContextReferredProduct struct {
-	CatalogID         string `json:"catalog_id,omitempty"`
-	ProductRetailerID string `json:"product_retailer_id,omitempty"`
+	CatalogID         string `json:"catalog_id"`
+	ProductRetailerID string `json:"product_retailer_id"`
 }
 
 // value - message - text
 type WHValueMessageText struct {
-	Body string `json:"body,omitempty"`
+	Body string `json:"body"`
 }
 
 // value - message - image
 type WHValueMessageImage struct {
-	ID       string `json:"id,omitempty"`
-	MimeType string `json:"mime_type,omitempty"`
-	SHA256   string `json:"sha256,omitempty"`
-	Caption  string `json:"caption,omitempty"`
-	URL      string `json:"url,omitempty"`
+	ID       string `json:"id"`
+	MimeType string `json:"mime_type"`
+	SHA256   string `json:"sha256"`
+	Caption  string `json:"caption"`
+	URL      string `json:"url"`
 }
 
 // value - message - audio
 type WHValueMessageAudio struct {
-	ID       string `json:"id,omitempty"`
-	MimeType string `json:"mime_type,omitempty"`
-	SHA256   string `json:"sha256,omitempty"`
-	URL      string `json:"url,omitempty"`
-	Voice    bool   `json:"voice,omitempty"`
+	ID       string `json:"id"`
+	MimeType string `json:"mime_type"`
+	SHA256   string `json:"sha256"`
+	URL      string `json:"url"`
+	Voice    bool   `json:"voice"`
 }
 
 // value - message - video
 type WHValueMessageVideo struct {
-	ID       string `json:"id,omitempty"`
-	MimeType string `json:"mime_type,omitempty"`
-	SHA256   string `json:"sha256,omitempty"`
-	Caption  string `json:"caption,omitempty"`
-	URL      string `json:"url,omitempty"`
+	ID       string `json:"id"`
+	MimeType string `json:"mime_type"`
+	SHA256   string `json:"sha256"`
+	Caption  string `json:"caption"`
+	URL      string `json:"url"`
 }
 
 // value - message - document
 type WHValueMessageDocument struct {
-	ID       string `json:"id,omitempty"`
-	MimeType string `json:"mime_type,omitempty"`
-	Filename string `json:"filename,omitempty"`
-	SHA256   string `json:"sha256,omitempty"`
-	Caption  string `json:"caption,omitempty"`
-	URL      string `json:"url,omitempty"`
+	ID       string `json:"id"`
+	MimeType string `json:"mime_type"`
+	Filename string `json:"filename"`
+	SHA256   string `json:"sha256"`
+	Caption  string `json:"caption"`
+	URL      string `json:"url"`
 }
 
 // value - message - sticker
 type WHValueMessageSticker struct {
-	ID       string `json:"id,omitempty"`
-	MimeType string `json:"mime_type,omitempty"`
-	SHA256   string `json:"sha256,omitempty"`
-	Animated bool   `json:"animated,omitempty"`
-	URL      string `json:"url,omitempty"`
+	ID       string `json:"id"`
+	MimeType string `json:"mime_type"`
+	SHA256   string `json:"sha256"`
+	Animated bool   `json:"animated"`
+	URL      string `json:"url"`
 }
 
 // value - message - location
 type WHValueMessageLocation struct {
-	Latitude  float64 `json:"latitude,omitempty"`
-	Longitude float64 `json:"longitude,omitempty"`
-	Name      string  `json:"name,omitempty"`
-	Address   string  `json:"address,omitempty"`
-	URL       string  `json:"url,omitempty"`
+	Latitude  float64 `json:"latitude"`
+	Longitude float64 `json:"longitude"`
+	Name      string  `json:"name"`
+	Address   string  `json:"address"`
+	URL       string  `json:"url"`
 }
 
 // value - message - button
 type WHValueMessageButton struct {
-	Text    string `json:"text,omitempty"`
-	Payload string `json:"payload,omitempty"`
+	Text    string `json:"text"`
+	Payload string `json:"payload"`
 }
 
 // value - message - interactive
 type WHValueMessageInteractive struct {
-	Type        string                                `json:"type,omitempty"`
-	ButtonReply *WHValueMessageInteractiveButtonReply `json:"button_reply,omitempty"`
-	ListReply   *WHValueMessageInteractiveListReply   `json:"list_reply,omitempty"`
-	NFMReply    *WHValueMessageInteractiveNFMReply    `json:"nfm_reply,omitempty"`
+	Type        string                                `json:"type"`
+	ButtonReply *WHValueMessageInteractiveButtonReply `json:"button_reply"`
+	ListReply   *WHValueMessageInteractiveListReply   `json:"list_reply"`
+	NFMReply    *WHValueMessageInteractiveNFMReply    `json:"nfm_reply"`
 }
 type WHValueMessageInteractiveButtonReply struct {
-	ID    string `json:"id,omitempty"`
-	Title string `json:"title,omitempty"`
+	ID    string `json:"id"`
+	Title string `json:"title"`
 }
 type WHValueMessageInteractiveListReply struct {
-	ID          string `json:"id,omitempty"`
-	Title       string `json:"title,omitempty"`
-	Description string `json:"description,omitempty"`
+	ID          string `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
 }
 type WHValueMessageInteractiveNFMReply struct {
-	Name         string `json:"name,omitempty"`
-	ResponseJSON string `json:"response_json,omitempty"`
-	Body         string `json:"body,omitempty"`
+	Name         string `json:"name"`
+	ResponseJSON string `json:"response_json"`
+	Body         string `json:"body"`
 }
 
 // value - message - contact
 type WHValueMessageContact struct {
-	Addresses []WHValueMessageContactAddresses `json:"addresses,omitempty"`
-	Birthday  string                           `json:"birthday,omitempty"`
-	Emails    []WHValueMessageContactEmails    `json:"emails,omitempty"`
-	Name      *WHValueMessageContactName       `json:"name,omitempty"`
-	Org       *WHValueMessageContactOrg        `json:"org,omitempty"`
-	Phones    []WHValueMessageContactPhones    `json:"phones,omitempty"`
-	URLs      []WHValueMessageContactURLs      `json:"urls,omitempty"`
+	Addresses []WHValueMessageContactAddresses `json:"addresses"`
+	Birthday  string                           `json:"birthday"`
+	Emails    []WHValueMessageContactEmails    `json:"emails"`
+	Name      *WHValueMessageContactName       `json:"name"`
+	Org       *WHValueMessageContactOrg        `json:"org"`
+	Phones    []WHValueMessageContactPhones    `json:"phones"`
+	URLs      []WHValueMessageContactURLs      `json:"urls"`
 }
 type WHValueMessageContactAddresses struct {
-	CountryCode string `json:"country_code,omitempty"`
-	Country     string `json:"country,omitempty"`
-	State       string `json:"state,omitempty"`
-	City        string `json:"city,omitempty"`
-	Street      string `json:"street,omitempty"`
-	Type        string `json:"type,omitempty"`
-	Zip         string `json:"zip,omitempty"`
+	CountryCode string `json:"country_code"`
+	Country     string `json:"country"`
+	State       string `json:"state"`
+	City        string `json:"city"`
+	Street      string `json:"street"`
+	Type        string `json:"type"`
+	Zip         string `json:"zip"`
 }
 type WHValueMessageContactEmails struct {
-	Email string `json:"email,omitempty"`
-	Type  string `json:"type,omitempty"`
+	Email string `json:"email"`
+	Type  string `json:"type"`
 }
 type WHValueMessageContactName struct {
-	FormattedName string `json:"formatted_name,omitempty"`
-	FirstName     string `json:"first_name,omitempty"`
-	LastName      string `json:"last_name,omitempty"`
-	MiddleName    string `json:"middle_name,omitempty"`
-	Suffix        string `json:"suffix,omitempty"`
-	Prefix        string `json:"prefix,omitempty"`
+	FormattedName string `json:"formatted_name"`
+	FirstName     string `json:"first_name"`
+	LastName      string `json:"last_name"`
+	MiddleName    string `json:"middle_name"`
+	Suffix        string `json:"suffix"`
+	Prefix        string `json:"prefix"`
 }
 type WHValueMessageContactOrg struct {
-	Company    string `json:"company,omitempty"`
-	Department string `json:"department,omitempty"`
-	Title      string `json:"title,omitempty"`
+	Company    string `json:"company"`
+	Department string `json:"department"`
+	Title      string `json:"title"`
 }
 type WHValueMessageContactPhones struct {
-	Type       string `json:"type,omitempty"`
-	WhatsAppID string `json:"wa_id,omitempty"`
-	Phone      string `json:"phone,omitempty"`
+	Type       string `json:"type"`
+	WhatsAppID string `json:"wa_id"`
+	Phone      string `json:"phone"`
 }
 type WHValueMessageContactURLs struct {
-	Type string `json:"type,omitempty"`
-	URL  string `json:"url,omitempty"`
+	Type string `json:"type"`
+	URL  string `json:"url"`
 }
 
 // value - message - order
 // when a customer has placed an order
 type WHValueMessageOrder struct {
-	CatalogID    string                            `json:"catalog_id,omitempty"`
-	Text         string                            `json:"text,omitempty"`
-	ProductItems []WHValueMessageOrderProductItems `json:"product_items,omitempty"`
+	CatalogID    string                            `json:"catalog_id"`
+	Text         string                            `json:"text"`
+	ProductItems []WHValueMessageOrderProductItems `json:"product_items"`
 }
 type WHValueMessageOrderProductItems struct {
-	ProductRetailerID string `json:"product_retailer_id,omitempty"`
-	Quantity          string `json:"quantity,omitempty"`
-	ItemPrice         string `json:"item_price,omitempty"`
-	Currency          string `json:"currency,omitempty"`
+	ProductRetailerID string `json:"product_retailer_id"`
+	Quantity          string `json:"quantity"`
+	ItemPrice         string `json:"item_price"`
+	Currency          string `json:"currency"`
 }
 
 /*
@@ -265,35 +265,35 @@ type WHValueMessageOrderProductItems struct {
  * ctwa_clid: ID of the ad that redirected to WhatsApp
  */
 type WHValueMessageReferral struct {
-	SourceID       string                                `json:"source_id,omitempty"`
-	SourceType     string                                `json:"source_type,omitempty"`
-	SourceURL      string                                `json:"source_url,omitempty"`
-	Headline       string                                `json:"headline,omitempty"`
-	Body           string                                `json:"body,omitempty"`
-	MediaType      string                                `json:"media_type,omitempty"`
-	ImageURL       string                                `json:"image_url,omitempty"`
-	VideoURL       string                                `json:"video_url,omitempty"`
-	ThumbnailURL   string                                `json:"thumbnail_url,omitempty"`
-	CTWACLID       string                                `json:"ctwa_clid,omitempty"`
-	WelcomeMessage *WHValueMessageReferralWelcomeMessage `json:"welcome_message,omitempty"`
+	SourceID       string                                `json:"source_id"`
+	SourceType     string                                `json:"source_type"`
+	SourceURL      string                                `json:"source_url"`
+	Headline       string                                `json:"headline"`
+	Body           string                                `json:"body"`
+	MediaType      string                                `json:"media_type"`
+	ImageURL       string                                `json:"image_url"`
+	VideoURL       string                                `json:"video_url"`
+	ThumbnailURL   string                                `json:"thumbnail_url"`
+	CTWACLID       string                                `json:"ctwa_clid"`
+	WelcomeMessage *WHValueMessageReferralWelcomeMessage `json:"welcome_message"`
 }
 type WHValueMessageReferralWelcomeMessage struct {
-	Text string `json:"text,omitempty"`
+	Text string `json:"text"`
 }
 
 // value - message - reaction
 type WHValueMessageReaction struct {
-	WhatsAppMessageID string `json:"message_id,omitempty"`
-	Emoji             string `json:"emoji,omitempty"`
+	WhatsAppMessageID string `json:"message_id"`
+	Emoji             string `json:"emoji"`
 }
 
 // value - message - identity
 // webhook triggered when a customer's phone number or profile
 // information has been updated
 type WHValueMessageIdentity struct {
-	Acknowledged     bool   `json:"acknowledged,omitempty"`
-	CreatedTimestamp string `json:"created_timestamp,omitempty"`
-	Hash             string `json:"hash,omitempty"`
+	Acknowledged     bool   `json:"acknowledged"`
+	CreatedTimestamp string `json:"created_timestamp"`
+	Hash             string `json:"hash"`
 }
 
 // value - message - system
@@ -301,25 +301,25 @@ type WHValueMessageIdentity struct {
 // their phone number or profile information, this object
 // is included in the messages object
 type WHValueMessageSystem struct {
-	Type          string `json:"type,omitempty"`
-	WhatsAppID    string `json:"wa_id,omitempty"`
-	NewWhatsAppID string `json:"new_wa_id,omitempty"`
-	Identity      string `json:"identity,omitempty"`
-	Body          string `json:"body,omitempty"`
-	Customer      string `json:"customer,omitempty"`
+	Type          string `json:"type"`
+	WhatsAppID    string `json:"wa_id"`
+	NewWhatsAppID string `json:"new_wa_id"`
+	Identity      string `json:"identity"`
+	Body          string `json:"body"`
+	Customer      string `json:"customer"`
 }
 
 // value - errors
 type WHValueMessageError struct {
-	Code      int                      `json:"code,omitempty"`
-	Title     string                   `json:"title,omitempty"`
-	Message   string                   `json:"message,omitempty"`
-	Details   string                   `json:"details,omitempty"`
-	ErrorData *WHValueMessageErrorData `json:"error_data,omitempty"`
-	Href      string                   `json:"href,omitempty"`
+	Code      int                      `json:"code"`
+	Title     string                   `json:"title"`
+	Message   string                   `json:"message"`
+	Details   string                   `json:"details"`
+	ErrorData *WHValueMessageErrorData `json:"error_data"`
+	Href      string                   `json:"href"`
 }
 type WHValueMessageErrorData struct {
-	Details string `json:"details,omitempty"`
+	Details string `json:"details"`
 }
 
 /*
@@ -328,25 +328,25 @@ type WHValueMessageErrorData struct {
 // template disable info
 // only included if template disabled
 type WHValueTemplateDisableInfo struct {
-	DisableDate string `json:"disable_date,omitempty"`
+	DisableDate string `json:"disable_date"`
 }
 
 // template other info
 // only included if template locked or unlocked
 type WHValueTemplateOtherInfo struct {
-	Title       string `json:"title,omitempty"`
-	Description string `json:"description,omitempty"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
 }
 
 // template rejection info
 // only included if template rejected with INVALID_FORMAT reason
 type WHValueTemplateRejectionInfo struct {
-	Reason         string `json:"reason,omitempty"`
-	Recommendation string `json:"recommendation,omitempty"`
+	Reason         string `json:"reason"`
+	Recommendation string `json:"recommendation"`
 }
 
 // value - message - unsupported
 // when a message type is not supported by the API
 type WHValueMessageUnsupported struct {
-	Type string `json:"type,omitempty"`
+	Type string `json:"type"`
 }
