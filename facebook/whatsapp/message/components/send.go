@@ -23,91 +23,91 @@ package components
 // main type to send a template message via the whatsapp cloud API
 type SendTemplate struct {
 	SendBase
-	Template *SendTemplateObject `json:"template"`
+	Template *SendTemplateObject `json:"template,omitempty"`
 }
 
 // template sub-component
 type SendTemplateObject struct {
-	Name       string                   `json:"name"`
-	Category   string                   `json:"category"`
-	Language   *SendLanguage            `json:"language"`
-	Components []SendComponentWithCards `json:"components"`
+	Name       string                   `json:"name,omitempty"`
+	Category   string                   `json:"category,omitempty"`
+	Language   *SendLanguage            `json:"language,omitempty"`
+	Components []SendComponentWithCards `json:"components,omitempty"`
 }
 
 // component - with cards
 type SendComponentWithCards struct {
-	Type       string          `json:"type"`
-	SubType    string          `json:"sub_type"`
-	Index      any             `json:"index"` // string or int
-	Parameters []SendParameter `json:"parameters"`
-	Cards      []SendCard      `json:"cards"`
+	Type       string          `json:"type,omitempty"`
+	SubType    string          `json:"sub_type,omitempty"`
+	Index      any             `json:"index,omitempty"` // string or int
+	Parameters []SendParameter `json:"parameters,omitempty"`
+	Cards      []SendCard      `json:"cards,omitempty"`
 }
 
 // card
 type SendCard struct {
-	CardIndex  int                    `json:"card_index"`
-	Components []SendComponentInCards `json:"components"`
+	CardIndex  int                    `json:"card_index,omitempty"`
+	Components []SendComponentInCards `json:"components,omitempty"`
 }
 
 // component - without cards
 type SendComponentInCards struct {
-	Type       string          `json:"type"`
-	SubType    string          `json:"sub_type"`
-	Index      any             `json:"index"` // string or int
-	Parameters []SendParameter `json:"parameters"`
+	Type       string          `json:"type,omitempty"`
+	SubType    string          `json:"sub_type,omitempty"`
+	Index      any             `json:"index,omitempty"` // string or int
+	Parameters []SendParameter `json:"parameters,omitempty"`
 }
 
 // parameter type component -- used in both template and regular messages
 // pointer to struct to avoid empty struct in JSON
 type SendParameter struct {
-	Type             string                         `json:"type"`
-	ParameterName    string                         `json:"parameter_name"`
-	Text             string                         `json:"text"`
-	Audio            *SendMedia                     `json:"audio"`
-	Document         *SendMedia                     `json:"document"`
-	Image            *SendMedia                     `json:"image"`
-	Video            *SendMedia                     `json:"video"`
-	Sticker          *SendMedia                     `json:"sticker"`
-	Currency         *SendCurrency                  `json:"currency"`
-	DateTime         *SendDateTime                  `json:"date_time"`
-	CouponCode       string                         `json:"coupon_code"`
-	Location         *SendLocation                  `json:"location"`
-	Action           *SendAction                    `json:"action"`
-	Payload          string                         `json:"payload"`
-	Product          *SendParameterProduct          `json:"product"`
-	LimitedTimeOffer *SendParameterLimitedTimeOffer `json:"limited_time_offer"`
+	Type             string                         `json:"type,omitempty"`
+	ParameterName    string                         `json:"parameter_name,omitempty"`
+	Text             string                         `json:"text,omitempty"`
+	Audio            *SendMedia                     `json:"audio,omitempty"`
+	Document         *SendMedia                     `json:"document,omitempty"`
+	Image            *SendMedia                     `json:"image,omitempty"`
+	Video            *SendMedia                     `json:"video,omitempty"`
+	Sticker          *SendMedia                     `json:"sticker,omitempty"`
+	Currency         *SendCurrency                  `json:"currency,omitempty"`
+	DateTime         *SendDateTime                  `json:"date_time,omitempty"`
+	CouponCode       string                         `json:"coupon_code,omitempty"`
+	Location         *SendLocation                  `json:"location,omitempty"`
+	Action           *SendAction                    `json:"action,omitempty"`
+	Payload          string                         `json:"payload,omitempty"`
+	Product          *SendParameterProduct          `json:"product,omitempty"`
+	LimitedTimeOffer *SendParameterLimitedTimeOffer `json:"limited_time_offer,omitempty"`
 }
 type SendParameterProduct struct {
-	ProductRetailerID string `json:"product_retailer_id"`
-	CatalogID         string `json:"catalog_id"`
+	ProductRetailerID string `json:"product_retailer_id,omitempty"`
+	CatalogID         string `json:"catalog_id,omitempty"`
 }
 type SendParameterLimitedTimeOffer struct {
-	ExpirationTimeMS int64 `json:"expiration_time_ms"`
+	ExpirationTimeMS int64 `json:"expiration_time_ms,omitempty"`
 }
 
 // language
 type SendLanguage struct {
-	Policy string `json:"policy"`
-	Code   string `json:"code"`
+	Policy string `json:"policy,omitempty"`
+	Code   string `json:"code,omitempty"`
 }
 
 // currency
 type SendCurrency struct {
-	FallbackValue string `json:"fallback_value"`
-	Code          string `json:"code"`
-	Amount1000    int    `json:"amount_1000"`
+	FallbackValue string `json:"fallback_value,omitempty"`
+	Code          string `json:"code,omitempty"`
+	Amount1000    int    `json:"amount_1000,omitempty"`
 }
 
 // date_time
 type SendDateTime struct {
-	FallbackValue string `json:"fallback_value"`
-	Year          string `json:"year"`
-	Month         string `json:"month"`
-	DayOfMonth    string `json:"day_of_month"`
-	DayOfWeek     string `json:"day_of_week"`
-	Hour          string `json:"hour"`
-	Minute        string `json:"minute"`
-	Calendar      string `json:"calendar"`
+	FallbackValue string `json:"fallback_value,omitempty"`
+	Year          string `json:"year,omitempty"`
+	Month         string `json:"month,omitempty"`
+	DayOfMonth    string `json:"day_of_month,omitempty"`
+	DayOfWeek     string `json:"day_of_week,omitempty"`
+	Hour          string `json:"hour,omitempty"`
+	Minute        string `json:"minute,omitempty"`
+	Calendar      string `json:"calendar,omitempty"`
 }
 
 /*
@@ -119,26 +119,26 @@ type SendDateTime struct {
 // main type to send a regular message via the whatsapp cloud API
 type SendRegular struct {
 	SendBase
-	ReplyContext *SendReplyContext `json:"context"`
-	Text         *SendText         `json:"text"`
-	Image        *SendMedia        `json:"image"`
-	Audio        *SendMedia        `json:"audio"`
-	Video        *SendMedia        `json:"video"`
-	Document     *SendMedia        `json:"document"`
-	Contacts     []SendContacts    `json:"contacts"`
-	Location     *SendLocation     `json:"location"`
-	Reaction     *SendReaction     `json:"reaction"`
-	Sticker      *SendMedia        `json:"sticker"`
-	Interactive  *SendInteractive  `json:"interactive"`
+	ReplyContext *SendReplyContext `json:"context,omitempty"`
+	Text         *SendText         `json:"text,omitempty"`
+	Image        *SendMedia        `json:"image,omitempty"`
+	Audio        *SendMedia        `json:"audio,omitempty"`
+	Video        *SendMedia        `json:"video,omitempty"`
+	Document     *SendMedia        `json:"document,omitempty"`
+	Contacts     []SendContacts    `json:"contacts,omitempty"`
+	Location     *SendLocation     `json:"location,omitempty"`
+	Reaction     *SendReaction     `json:"reaction,omitempty"`
+	Sticker      *SendMedia        `json:"sticker,omitempty"`
+	Interactive  *SendInteractive  `json:"interactive,omitempty"`
 }
 
 // interactive
 type SendInteractive struct {
-	Type   string      `json:"type"`
-	Header *SendHeader `json:"header"`
-	Body   *SendBody   `json:"body"`
-	Footer *SendFooter `json:"footer"`
-	Action *SendAction `json:"action"`
+	Type   string      `json:"type,omitempty"`
+	Header *SendHeader `json:"header,omitempty"`
+	Body   *SendBody   `json:"body,omitempty"`
+	Footer *SendFooter `json:"footer,omitempty"`
+	Action *SendAction `json:"action,omitempty"`
 }
 
 /*
@@ -149,13 +149,13 @@ type SendInteractive struct {
  * caption and filename not applicable for document object
  */
 type SendHeader struct {
-	Type     string        `json:"type"`
-	Text     string        `json:"text"`
-	Image    *SendMedia    `json:"image"`
-	Video    *SendMedia    `json:"video"`
-	Document *SendMedia    `json:"document"`
-	Location *SendLocation `json:"location"`
-	SubText  string        `json:"sub_text"`
+	Type     string        `json:"type,omitempty"`
+	Text     string        `json:"text,omitempty"`
+	Image    *SendMedia    `json:"image,omitempty"`
+	Video    *SendMedia    `json:"video,omitempty"`
+	Document *SendMedia    `json:"document,omitempty"`
+	Location *SendLocation `json:"location,omitempty"`
+	SubText  string        `json:"sub_text,omitempty"`
 	// TODO:
 	// SubText: Text for the header. Formatting allows emojis, but not markdown.
 	// Maximum length: 60 characters.
@@ -164,18 +164,18 @@ type SendHeader struct {
 
 // body component for regular messages
 type SendBody struct {
-	Text string `json:"text"`
+	Text string `json:"text,omitempty"`
 }
 
 // footer component for regular messages
 type SendFooter struct {
-	Text string `json:"text"`
+	Text string `json:"text,omitempty"`
 }
 
 // text component for regular messages
 type SendText struct {
-	PreviewURL bool   `json:"preview_url"`
-	Body       string `json:"body"`
+	PreviewURL bool   `json:"preview_url,omitempty"`
+	Body       string `json:"body,omitempty"`
 }
 
 /*
@@ -187,59 +187,59 @@ type SendText struct {
  * URL: "company", "work", "personal", "Facebook Page", "Instagram", etc.
  */
 type SendContacts struct {
-	Addresses    []SendContactsAddresses   `json:"addresses"`
-	Birthday     string                    `json:"birthday"`
-	Emails       []SendContactsEmail       `json:"emails"`
-	Name         *SendContactsName         `json:"name"`
-	Organization *SendContactsOrganization `json:"org"`
-	Phones       []SendContactsPhones      `json:"phones"`
-	URLs         []SendContactsURLs        `json:"urls"`
+	Addresses    []SendContactsAddresses   `json:"addresses,omitempty"`
+	Birthday     string                    `json:"birthday,omitempty"`
+	Emails       []SendContactsEmail       `json:"emails,omitempty"`
+	Name         *SendContactsName         `json:"name,omitempty"`
+	Organization *SendContactsOrganization `json:"org,omitempty"`
+	Phones       []SendContactsPhones      `json:"phones,omitempty"`
+	URLs         []SendContactsURLs        `json:"urls,omitempty"`
 }
 type SendContactsAddresses struct {
-	Type        string `json:"type"`
-	Street      string `json:"street"`
-	City        string `json:"city"`
-	State       string `json:"state"`
-	Zip         string `json:"zip"`
-	Country     string `json:"country"`
-	CountryCode string `json:"country_code"`
+	Type        string `json:"type,omitempty"`
+	Street      string `json:"street,omitempty"`
+	City        string `json:"city,omitempty"`
+	State       string `json:"state,omitempty"`
+	Zip         string `json:"zip,omitempty"`
+	Country     string `json:"country,omitempty"`
+	CountryCode string `json:"country_code,omitempty"`
 }
 type SendContactsEmail struct {
-	Email string `json:"email"`
-	Type  string `json:"type"`
+	Email string `json:"email,omitempty"`
+	Type  string `json:"type,omitempty"`
 }
 type SendContactsName struct {
-	FormattedName string `json:"formatted_name"`
-	FirstName     string `json:"first_name"`
-	LastName      string `json:"last_name"`
-	MiddleName    string `json:"middle_name"`
-	Suffix        string `json:"suffix"`
-	Prefix        string `json:"prefix"`
+	FormattedName string `json:"formatted_name,omitempty"`
+	FirstName     string `json:"first_name,omitempty"`
+	LastName      string `json:"last_name,omitempty"`
+	MiddleName    string `json:"middle_name,omitempty"`
+	Suffix        string `json:"suffix,omitempty"`
+	Prefix        string `json:"prefix,omitempty"`
 }
 type SendContactsOrganization struct {
-	Company    string `json:"company"`
-	Department string `json:"department"`
-	Title      string `json:"title"`
+	Company    string `json:"company,omitempty"`
+	Department string `json:"department,omitempty"`
+	Title      string `json:"title,omitempty"`
 }
 type SendContactsPhones struct {
-	Type       string `json:"type"`
-	Phone      string `json:"phone"`
-	WhatsAppID string `json:"wa_id"`
+	Type       string `json:"type,omitempty"`
+	Phone      string `json:"phone,omitempty"`
+	WhatsAppID string `json:"wa_id,omitempty"`
 }
 type SendContactsURLs struct {
-	Type string `json:"type"`
-	URL  string `json:"url"`
+	Type string `json:"type,omitempty"`
+	URL  string `json:"url,omitempty"`
 }
 
 // reaction
 type SendReaction struct {
-	WhatsAppMessageID string `json:"message_id"`
-	Emoji             string `json:"emoji"`
+	WhatsAppMessageID string `json:"message_id,omitempty"`
+	Emoji             string `json:"emoji,omitempty"`
 }
 
 // reply
 type SendReplyContext struct {
-	WhatsAppMessageID string `json:"message_id"`
+	WhatsAppMessageID string `json:"message_id,omitempty"`
 }
 
 /*
@@ -265,76 +265,76 @@ type SendBase struct {
  * 'buttons' required for reply button
  */
 type SendAction struct {
-	Name                       string                `json:"name"`
-	Button                     string                `json:"button"`
-	CatalogID                  string                `json:"catalog_id"`
-	ProductRetailerID          string                `json:"product_retailer_id"`
-	ThumbnailProductRetailerID string                `json:"thumbnail_product_retailer_id"`
-	Parameters                 *SendActionParameters `json:"parameters"`
-	Buttons                    []SendActionButtons   `json:"buttons"`
-	Sections                   []SendSection         `json:"sections"`
-	Cards                      []SendInteractiveCard `json:"cards"`
+	Name                       string                `json:"name,omitempty"`
+	Button                     string                `json:"button,omitempty"`
+	CatalogID                  string                `json:"catalog_id,omitempty"`
+	ProductRetailerID          string                `json:"product_retailer_id,omitempty"`
+	ThumbnailProductRetailerID string                `json:"thumbnail_product_retailer_id,omitempty"`
+	Parameters                 *SendActionParameters `json:"parameters,omitempty"`
+	Buttons                    []SendActionButtons   `json:"buttons,omitempty"`
+	Sections                   []SendSection         `json:"sections,omitempty"`
+	Cards                      []SendInteractiveCard `json:"cards,omitempty"`
 }
 type SendInteractiveCard struct {
-	CardIndex int         `json:"card_index"`
-	Type      string      `json:"type"`
-	Header    *SendHeader `json:"header"`
-	Body      *SendBody   `json:"body"`
-	Action    *SendAction `json:"action"`
+	CardIndex int         `json:"card_index,omitempty"`
+	Type      string      `json:"type,omitempty"`
+	Header    *SendHeader `json:"header,omitempty"`
+	Body      *SendBody   `json:"body,omitempty"`
+	Action    *SendAction `json:"action,omitempty"`
 }
 
 type SendActionParameters struct {
-	Country                    string                               `json:"country"`
-	Values                     *SendActionAddressParameters         `json:"values"`
-	ValidationErrors           *SendActionAddressParameters         `json:"validation_errors"`
-	URL                        string                               `json:"url"`
-	DisplayText                string                               `json:"display_text"`
-	ThumbnailProductRetailerID string                               `json:"thumbnail_product_retailer_id"`
-	SavedAddresses             []SendActionParametersSavedAddresses `json:"saved_addresses"`
+	Country                    string                               `json:"country,omitempty"`
+	Values                     *SendActionAddressParameters         `json:"values,omitempty"`
+	ValidationErrors           *SendActionAddressParameters         `json:"validation_errors,omitempty"`
+	URL                        string                               `json:"url,omitempty"`
+	DisplayText                string                               `json:"display_text,omitempty"`
+	ThumbnailProductRetailerID string                               `json:"thumbnail_product_retailer_id,omitempty"`
+	SavedAddresses             []SendActionParametersSavedAddresses `json:"saved_addresses,omitempty"`
 }
 type SendActionParametersSavedAddresses struct {
-	ID    string                       `json:"id"`
-	Value *SendActionAddressParameters `json:"value"`
+	ID    string                       `json:"id,omitempty"`
+	Value *SendActionAddressParameters `json:"value,omitempty"`
 }
 type SendActionButtons struct {
-	Type  string                  `json:"type"`
-	Reply *SendActionButtonsReply `json:"reply"`
+	Type  string                  `json:"type,omitempty"`
+	Reply *SendActionButtonsReply `json:"reply,omitempty"`
 }
 type SendActionButtonsReply struct {
-	ID    string `json:"id"`
-	Title string `json:"title"`
+	ID    string `json:"id,omitempty"`
+	Title string `json:"title,omitempty"`
 }
 type SendActionAddressParameters struct {
-	Name         string `json:"name"`          // IN, SG
-	PhoneNumber  string `json:"phone_number"`  // IN, SG
-	INPinCode    string `json:"in_pin_code"`   // IN
-	SGPostCode   string `json:"sg_post_code"`  // SG
-	HouseNumber  string `json:"house_number"`  // IN
-	FloorNumber  string `json:"floor_number"`  // IN
-	TowerNumber  string `json:"tower_number"`  // IN
-	BuildingName string `json:"building_name"` // IN
-	Address      string `json:"address"`       // IN, SG
-	LandmarkArea string `json:"landmark_area"` // IN
-	UnitNumber   string `json:"unit_number"`   // SG
-	City         string `json:"city"`          // IN, SG
-	State        string `json:"state"`         // IN
+	Name         string `json:"name,omitempty"`          // IN, SG
+	PhoneNumber  string `json:"phone_number,omitempty"`  // IN, SG
+	INPinCode    string `json:"in_pin_code,omitempty"`   // IN
+	SGPostCode   string `json:"sg_post_code,omitempty"`  // SG
+	HouseNumber  string `json:"house_number,omitempty"`  // IN
+	FloorNumber  string `json:"floor_number,omitempty"`  // IN
+	TowerNumber  string `json:"tower_number,omitempty"`  // IN
+	BuildingName string `json:"building_name,omitempty"` // IN
+	Address      string `json:"address,omitempty"`       // IN, SG
+	LandmarkArea string `json:"landmark_area,omitempty"` // IN
+	UnitNumber   string `json:"unit_number,omitempty"`   // SG
+	City         string `json:"city,omitempty"`          // IN, SG
+	State        string `json:"state,omitempty"`         // IN
 }
 
 // section
 // 'rows' required for list messages
 // 'product_items' required for multi-product messages
 type SendSection struct {
-	Title        string             `json:"title"`
-	Rows         []SendSectionRows  `json:"rows"`
-	ProductItems []SendProductItems `json:"product_items"`
+	Title        string             `json:"title,omitempty"`
+	Rows         []SendSectionRows  `json:"rows,omitempty"`
+	ProductItems []SendProductItems `json:"product_items,omitempty"`
 }
 type SendSectionRows struct {
-	ID          string `json:"id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
+	ID          string `json:"id,omitempty"`
+	Title       string `json:"title,omitempty"`
+	Description string `json:"description,omitempty"`
 }
 type SendProductItems struct {
-	ProductRetailerID string `json:"product_retailer_id"`
+	ProductRetailerID string `json:"product_retailer_id,omitempty"`
 }
 
 /*
@@ -345,19 +345,19 @@ type SendProductItems struct {
  * sticker does not have caption or filename
  */
 type SendMedia struct {
-	ID       string `json:"id"`
-	Link     string `json:"link"`
-	Caption  string `json:"caption"`
-	Filename string `json:"filename"`
+	ID       string `json:"id,omitempty"`
+	Link     string `json:"link,omitempty"`
+	Caption  string `json:"caption,omitempty"`
+	Filename string `json:"filename,omitempty"`
 	Size     int    `json:"-"`
 }
 
 // location
 type SendLocation struct {
-	Latitude  string `json:"latitude"`
-	Longitude string `json:"longitude"`
-	Name      string `json:"name"`
-	Address   string `json:"address"`
+	Latitude  string `json:"latitude,omitempty"`
+	Longitude string `json:"longitude,omitempty"`
+	Name      string `json:"name,omitempty"`
+	Address   string `json:"address,omitempty"`
 }
 
 /*
@@ -376,7 +376,7 @@ type SendLocation struct {
 // combined response type for all message sending requests
 type SendResponse struct {
 	SendResponseSuccess
-	Error *SendResponseError `json:"error"`
+	Error *SendResponseError `json:"error,omitempty"`
 }
 
 // response object on success
