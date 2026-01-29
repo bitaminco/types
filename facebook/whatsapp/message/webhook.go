@@ -76,25 +76,68 @@ type WebhookEntryChangesValue struct {
 	MaxDailyConversationsPerBusiness int                                      `json:"max_daily_conversations_per_business"`
 	MaxPhoneNumbersPerBusiness       int                                      `json:"max_phone_numbers_per_business"`
 	MaxPhoneNumbersPerWaba           int                                      `json:"max_phone_numbers_per_waba"`
+	WabaInfo                         *WabaInfo                                `json:"waba_info"`
+	StateSync                        []SMBStateSync                           `json:"state_sync"`
+	MessageEchoes                    []WebhookEntryChangesValueMessage        `json:"message_echoes"`
+	History                          []HistoryItem                            `json:"history"`
 }
 type WebhookEntryChangesValueMessage struct {
 	*components.WHValueMessageBase
-	Context     *components.WHValueMessageContext     `json:"context"`
-	Text        *components.WHValueMessageText        `json:"text"`
-	Image       *components.WHValueMessageImage       `json:"image"`
-	Audio       *components.WHValueMessageAudio       `json:"audio"`
-	Video       *components.WHValueMessageVideo       `json:"video"`
-	Document    *components.WHValueMessageDocument    `json:"document"`
-	Sticker     *components.WHValueMessageSticker     `json:"sticker"`
-	Location    *components.WHValueMessageLocation    `json:"location"`
-	Button      *components.WHValueMessageButton      `json:"button"`
-	Interactive *components.WHValueMessageInteractive `json:"interactive"`
-	Order       *components.WHValueMessageOrder       `json:"order"`
-	Referral    *components.WHValueMessageReferral    `json:"referral"`
-	Reaction    *components.WHValueMessageReaction    `json:"reaction"`
-	Identity    *components.WHValueMessageIdentity    `json:"identity"`
-	System      *components.WHValueMessageSystem      `json:"system"`
-	Unsupported *components.WHValueMessageUnsupported `json:"unsupported"`
-	Contacts    []components.WHValueMessageContact    `json:"contacts"`
-	Errors      []components.WHValueMessageError      `json:"errors"`
+	Context        *components.WHValueMessageContext     `json:"context"`
+	Text           *components.WHValueMessageText        `json:"text"`
+	Image          *components.WHValueMessageImage       `json:"image"`
+	Audio          *components.WHValueMessageAudio       `json:"audio"`
+	Video          *components.WHValueMessageVideo       `json:"video"`
+	Document       *components.WHValueMessageDocument    `json:"document"`
+	Sticker        *components.WHValueMessageSticker     `json:"sticker"`
+	Location       *components.WHValueMessageLocation    `json:"location"`
+	Button         *components.WHValueMessageButton      `json:"button"`
+	Interactive    *components.WHValueMessageInteractive `json:"interactive"`
+	Order          *components.WHValueMessageOrder       `json:"order"`
+	Referral       *components.WHValueMessageReferral    `json:"referral"`
+	Reaction       *components.WHValueMessageReaction    `json:"reaction"`
+	Identity       *components.WHValueMessageIdentity    `json:"identity"`
+	System         *components.WHValueMessageSystem      `json:"system"`
+	Unsupported    *components.WHValueMessageUnsupported `json:"unsupported"`
+	Contacts       []components.WHValueMessageContact    `json:"contacts"`
+	Errors         []components.WHValueMessageError      `json:"errors"`
+	HistoryContext *HistoryContext                       `json:"history_context"`
+}
+type WabaInfo struct {
+	WabaID                     *string   `json:"waba_id"`
+	PartnerAppID               *string   `json:"partner_app_id"`
+	OwnerBusinessID            *string   `json:"owner_business_id"`
+	SolutionID                 *string   `json:"solution_id"`
+	SolutionPartnerBusinessIDs *[]string `json:"solution_partner_business_ids"`
+}
+type SMBStateSync struct {
+	Type     string                `json:"type"`
+	Action   string                `json:"action"`
+	Contact  *SMBStateSyncContact  `json:"contact"`
+	Metadata *SMBStateSyncMetadata `json:"metadata"`
+}
+type SMBStateSyncContact struct {
+	FullName    string `json:"full_name"`
+	FirstName   string `json:"first_name"`
+	PhoneNumber string `json:"phone_number"`
+}
+type SMBStateSyncMetadata struct {
+	Timestamp string `json:"timestamp"`
+}
+type HistoryItem struct {
+	Metadata *HistoryMetadata          `json:"metadata"`
+	Threads  []HistoryThread           `json:"threads"`
+	Errors   []components.WHValueError `json:"errors"`
+}
+type HistoryMetadata struct {
+	Phase      int `json:"phase"`
+	ChunkOrder int `json:"chunk_order"`
+	Progress   int `json:"progress"`
+}
+type HistoryThread struct {
+	ID       string                            `json:"id"`
+	Messages []WebhookEntryChangesValueMessage `json:"messages"`
+}
+type HistoryContext struct {
+	Status string `json:"status"`
 }

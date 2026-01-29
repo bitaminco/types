@@ -80,6 +80,7 @@ type WHValueMessageBase struct {
 	WhatsAppMessageID string `json:"id"`
 	Type              string `json:"type"`
 	From              string `json:"from"`
+	To                string `json:"to"`
 	Timestamp         string `json:"timestamp"`
 	GroupID           string `json:"group_id"`
 }

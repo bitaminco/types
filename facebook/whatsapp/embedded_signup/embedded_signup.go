@@ -7,6 +7,10 @@
 
 package es
 
+//
+// es types
+//
+
 // data from the completion of the event
 // or the error if failure/abandonment
 type ESMessageEvent struct {
@@ -20,7 +24,7 @@ type ESMessageEvent struct {
 // or the error if failure/abandonment
 type ESMessageEventData struct {
 	PhoneNumberID       string   `json:"phone_number_id"`
-	WABAID              string   `json:"waba_id"`
+	WabaID              string   `json:"waba_id"`
 	BusinessID          string   `json:"business_id"`
 	CurrentStep         string   `json:"current_step"` // abandonment
 	Timestamp           string   `json:"timestamp"`    // failure
@@ -35,8 +39,12 @@ type ESMessageEventData struct {
 	InstagramAccountIDs []string `json:"instagram_account_ids"`
 }
 
+//
+// other types
+//
+
 // debug token response
-type ESDebugTokenResponse struct {
+type DebugTokenResponse struct {
 	AppID               string           `json:"app_id"`
 	Type                string           `json:"type"`
 	Application         string           `json:"application"`
@@ -53,20 +61,8 @@ type GranularScopes struct {
 	TargetIDs []string `json:"target_ids"`
 }
 
-// get phone numbers
-type ESPhoneNumbersResponse struct {
-	ID                   string               `json:"id"`
-	VerifiedName         string               `json:"verified_name"`
-	DisplayPhoneNumber   string               `json:"display_phone_number"`
-	QualityRating        string               `json:"quality_rating"`
-	PlatformType         string               `json:"platform_type"`
-	LastOnboardedTime    string               `json:"last_onboarded_time"`
-	Throughput           Throughput           `json:"throughput"`
-	WebhookConfiguration WebhookConfiguration `json:"webhook_configuration"`
-}
-type Throughput struct {
-	Level string `json:"level"`
-}
-type WebhookConfiguration struct {
-	Application string `json:"application"`
+// coexistence account -smb app data sync response
+type SMBAppDataSyncResponse struct {
+	MessagingProduct string `json:"messaging_product"`
+	RequestID        string `json:"request_id"`
 }
