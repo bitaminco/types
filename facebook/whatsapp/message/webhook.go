@@ -102,6 +102,7 @@ type WebhookEntryChangesValueMessage struct {
 	Contacts       []components.WHValueMessageContact    `json:"contacts"`
 	Errors         []components.WHValueMessageError      `json:"errors"`
 	HistoryContext *HistoryContext                       `json:"history_context"`
+	Edit           *HistoryEdit                          `json:"edit"`
 }
 type WabaInfo struct {
 	WabaID                     *string   `json:"waba_id"`
@@ -140,4 +141,14 @@ type HistoryThread struct {
 }
 type HistoryContext struct {
 	Status string `json:"status"`
+	FromMe bool   `json:"from_me"`
+}
+type HistoryEdit struct {
+	Message           *HistoryEditMessage `json:"message"`
+	OriginalMessageID string              `json:"original_message_id"`
+}
+type HistoryEditMessage struct {
+	Text    *components.WHValueMessageText    `json:"text"`
+	Type    string                            `json:"type"`
+	Context *components.WHValueMessageContext `json:"context"`
 }

@@ -245,10 +245,10 @@ type WHValueMessageOrder struct {
 	ProductItems []WHValueMessageOrderProductItems `json:"product_items"`
 }
 type WHValueMessageOrderProductItems struct {
-	ProductRetailerID string `json:"product_retailer_id"`
-	Quantity          string `json:"quantity"`
-	ItemPrice         string `json:"item_price"`
-	Currency          string `json:"currency"`
+	ProductRetailerID string  `json:"product_retailer_id"`
+	Currency          string  `json:"currency"`
+	ItemPrice         float64 `json:"item_price"`
+	Quantity          int     `json:"quantity"`
 }
 
 /*
