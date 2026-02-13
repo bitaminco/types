@@ -73,9 +73,9 @@ type WebhookEntryChangesValue struct {
 	CorrectCategory                  string                                   `json:"correct_category"`
 	CategoryUpdateTimestamp          int64                                    `json:"category_update_timestamp"`
 	MaxDailyConversationPerPhone     int                                      `json:"max_daily_conversation_per_phone"`
-	MaxDailyConversationsPerBusiness int                                      `json:"max_daily_conversations_per_business"`
 	MaxPhoneNumbersPerBusiness       int                                      `json:"max_phone_numbers_per_business"`
 	MaxPhoneNumbersPerWaba           int                                      `json:"max_phone_numbers_per_waba"`
+	MaxDailyConversationsPerBusiness string                                   `json:"max_daily_conversations_per_business"`
 	WabaInfo                         *WabaInfo                                `json:"waba_info"`
 	StateSync                        []SMBStateSync                           `json:"state_sync"`
 	MessageEchoes                    []WebhookEntryChangesValueMessage        `json:"message_echoes"`
