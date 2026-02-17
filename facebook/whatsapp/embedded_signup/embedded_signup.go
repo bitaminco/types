@@ -43,6 +43,11 @@ type ESMessageEventData struct {
 // other types
 //
 
+// access token response
+type AccessTokenResponse struct {
+	AccessToken string `json:"access_token"`
+}
+
 // debug token response
 type DebugTokenResponse struct {
 	AppID               string           `json:"app_id"`

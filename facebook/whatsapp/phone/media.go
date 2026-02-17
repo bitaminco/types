@@ -8,7 +8,13 @@ type MediaUploadRequest struct {
 	FilePath         string `json:"file"`
 }
 
+// media upload response
 type MediaUploadResponse struct {
 	ID   string `json:"id"`
 	Hash string `json:"h"`
+}
+
+// media URL response
+type MediaURLResponse struct {
+	URL string `json:"url"`
 }
