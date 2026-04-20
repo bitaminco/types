@@ -32,6 +32,7 @@ type IncomingMessagePayloadData struct {
 	Interactive components.WHValueMessageInteractive `json:"interactive"`
 	Contact     components.WHValueMessageContact     `json:"contact"`
 	Order       components.WHValueMessageOrder       `json:"order"`
+	Revoke      components.WHValueMessageRevoke      `json:"revoke"`
 	Referral    components.WHValueMessageReferral    `json:"referral"`
 	Reaction    components.WHValueMessageReaction    `json:"reaction"`
 	Errors      []components.WHValueMessageError     `json:"errors"`

@@ -94,6 +94,7 @@ type WebhookEntryChangesValueMessage struct {
 	Button         *components.WHValueMessageButton      `json:"button"`
 	Interactive    *components.WHValueMessageInteractive `json:"interactive"`
 	Order          *components.WHValueMessageOrder       `json:"order"`
+	Revoke         *components.WHValueMessageRevoke      `json:"revoke"`
 	Referral       *components.WHValueMessageReferral    `json:"referral"`
 	Reaction       *components.WHValueMessageReaction    `json:"reaction"`
 	Identity       *components.WHValueMessageIdentity    `json:"identity"`

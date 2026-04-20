@@ -251,6 +251,12 @@ type WHValueMessageOrderProductItems struct {
 	Quantity          int     `json:"quantity"`
 }
 
+// value - message - revoke
+// when a user revokes a previously sent message
+type WHValueMessageRevoke struct {
+	OriginalMessageID string `json:"original_message_id"`
+}
+
 /*
  * value - message - referral
  * when a customer clicks an ad that redirects to WhatsApp
