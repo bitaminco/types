@@ -1,6 +1,5 @@
 # types
-
-Go type definitions for the WhatsApp Business Platform.
+Go type definitions for the Connectors and Platforms.
 
 
 ## Installation
@@ -10,12 +9,13 @@ go get github.com/bitaminco/types
 
 
 ## Overview
-This package provides strongly-typed Go structs for working with the WhatsApp Business Cloud API, including:
+This package provides strongly-typed Go structs for working with messaging platform APIs, including:
 - **Message Sending (Template & Regular)** - Regular messages (text, media, interactive) and template messages
-- **Webhooks** - Incoming webhook payloads
+- **Webhooks** - Incoming webhook payloads (messages, statuses, account updates, history sync chunks, and message events such as edit/revoke/order)
 - **Embedded Signup** - WhatsApp Business Embedded Signup flow types
 - **Template Management** - WABA message template CRUD operations
 - **Media** - Media handling types
+- **IndiaMART Webhooks** - Lead Manager CRM push webhook payload types
 
 
 ## Package Structure
@@ -34,6 +34,9 @@ github.com/bitaminco/types/
 │       │   └── mark_as_read.go
 │       ├── phone/              # Phone and media types
 │       └── waba/               # WABA template management
+│
+└── indiamart/
+    └── webhook.go              # IndiaMART webhook payload types
 ```
 
 
