@@ -46,3 +46,9 @@ For detailed information about the WhatsApp Business Platform, see:
 - [Webhook Components](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview)
 - [Message Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
 - [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
+
+
+## Using Tags
+1. ```git tag``` - List all tags
+2. ```git tag -a v1.0 -m "Initial release"``` - Tag a specific commit
+3. ```git push origin v1.0``` - Push a specific tag
