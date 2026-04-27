@@ -50,5 +50,6 @@ For detailed information about the WhatsApp Business Platform, see:
 
 ## Using Tags
 1. ```git tag``` - List all tags
-2. ```git tag -a v1.0 -m "Initial release"``` - Tag a specific commit
-3. ```git push origin v1.0``` - Push a specific tag
+2. ```git show v1.0.0```- View tag details
+2. ```git tag -a v1.0.0 -m "Initial release"``` - Tag a specific commit
+3. ```git push origin v1.0.0``` - Push a specific tag
