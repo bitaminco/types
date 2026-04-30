@@ -16,6 +16,7 @@ This package provides strongly-typed Go structs for working with messaging platf
 - **Template Management** - WABA message template CRUD operations
 - **Media** - Media handling types
 - **IndiaMART Webhooks** - Lead Manager CRM push webhook payload types
+- **Zoho CRM** - Embedded signup, lead/account records, and custom field operation types
 
 
 ## Package Structure
@@ -35,8 +36,14 @@ github.com/bitaminco/types/
 │       ├── phone/              # Phone and media types
 │       └── waba/               # WABA template management
 │
-└── indiamart/
-    └── webhook.go              # IndiaMART webhook payload types
+├── indiamart/
+│    └── webhook.go             # IndiaMART webhook payload types
+│
+└── zoho/
+    ├── common.go               # Generic record request/response and pagination types
+    ├── custom.go               # Custom field create request/response types
+    ├── embedded_signup.go      # Zoho embedded signup token exchange types
+    └── records.go              # Lead/account record and lead conversion types
 ```
 
 
@@ -46,6 +53,8 @@ For detailed information about the WhatsApp Business Platform, see:
 - [Webhook Components](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview)
 - [Message Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
 - [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
+- [IndiaMART](https://help.indiamart.com/knowledge-base/lms-crm-integration-v2/)
+- [Zoho CRM API Overview](https://www.zoho.com/crm/developer/docs/api/v8/)
 
 
 ## Using Tags
