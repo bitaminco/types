@@ -1,5 +1,12 @@
 package zoho
 
+// owner
+type Owner struct {
+	ID    string `json:"id,omitempty"`
+	Name  string `json:"Name,omitempty"`
+	Email string `json:"Email,omitempty"`
+}
+
 // lead record
 type LeadRecord struct {
 	ID           string       `json:"id,omitempty"`
@@ -10,11 +17,6 @@ type LeadRecord struct {
 	Company      string       `json:"Company,omitempty"`
 	Owner        *Owner       `json:"Owner,omitempty"`
 	BusinessType BusinessType `json:"Business_Type,omitempty"`
-}
-type Owner struct {
-	ID    string `json:"id,omitempty"`
-	Name  string `json:"Name,omitempty"`
-	Email string `json:"Email,omitempty"`
 }
 
 // account record
