@@ -54,7 +54,7 @@ For detailed information about the WhatsApp Business Platform, see:
 - [Message Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
 - [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
 - [IndiaMART](https://help.indiamart.com/knowledge-base/lms-crm-integration-v2/)
-- [Zoho CRM API Overview](https://www.zoho.com/crm/developer/docs/api/v8/)
+- [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/)
 
 
 ## Using Tags
