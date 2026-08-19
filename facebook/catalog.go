@@ -19,6 +19,13 @@ type Catalog struct {
 	ProductCount int    `json:"product_count"`
 }
 
+// CatalogCreatePayload is the wire shape for creating a catalog under a business.
+// See: POST /{business_id}/owned_product_catalogs
+type CatalogCreatePayload struct {
+	Name     string `json:"name"`
+	Vertical string `json:"vertical,omitempty"`
+}
+
 // catalog product list & product item.
 // see: https://developers.facebook.com/docs/marketing-api/reference/product-catalog/products/
 // see: https://developers.facebook.com/docs/marketing-api/reference/product-item
@@ -68,7 +75,8 @@ type CatalogProduct struct {
 	Visibility             string   `json:"visibility"`
 }
 
-// CatalogProductCreateResponse is returned by Facebook after creating a catalog product.
+// CatalogProductCreateResponse is returned by Facebook after creating an object (a
+// catalog or a catalog product) — the Graph API's create response is always just an id.
 type CatalogProductCreateResponse struct {
 	ID string `json:"id"`
 }
