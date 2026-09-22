@@ -19,6 +19,7 @@ This package provides strongly-typed Go structs for working with messaging platf
 * **Media** - Media handling types
 * **IndiaMART Webhooks** - Lead Manager CRM push webhook payload types
 * **Zoho CRM** - Embedded signup, lead/account records, and custom field operation types
+* **Razorpay** - Payment order creation and webhook event payload types
 
 ## Package Structure
 
@@ -41,11 +42,15 @@ github.com/bitaminco/types/
 ├── indiamart/
 │    └── webhook.go             # IndiaMART webhook payload types
 │
-└── zoho/
-    ├── common.go               # Generic record request/response and pagination types
-    ├── custom.go               # Custom field create request/response types
-    ├── embedded_signup.go      # Zoho embedded signup token exchange types
-    └── records.go              # Lead/account record and lead conversion types
+├── zoho/
+│   ├── common.go               # Generic record request/response and pagination types
+│   ├── custom.go               # Custom field create request/response types
+│   ├── embedded_signup.go      # Zoho embedded signup token exchange types
+│   └── records.go              # Lead/account record and lead conversion types
+│
+└── razorpay/
+    ├── order.go                # Razorpay order creation request/response types
+    └── webhook.go              # Razorpay payment webhook payload types
 ```
 
 ## API Reference
@@ -58,6 +63,7 @@ For detailed information about the WhatsApp Business Platform, see:
 * [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
 * [IndiaMART](https://help.indiamart.com/knowledge-base/lms-crm-integration-v2/)
 * [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/)
+* [Razorpay Webhooks](https://razorpay.com/docs/webhooks/)
 
 ## Using Tags
 
