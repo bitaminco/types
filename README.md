@@ -12,8 +12,8 @@ go get github.com/bitaminco/types
 
 This package provides strongly-typed Go structs for working with messaging platform APIs, including:
 
-* **Message Sending (Template & Regular)** - Regular messages (text, media, interactive) and template messages
-* **Webhooks** - Incoming webhook payloads (messages, statuses, account updates, history sync chunks, and message events such as edit/revoke/order)
+* **Message Sending (Template & Regular)** - Regular messages (text, media, interactive) and template messages; send via phone number (`to`) or Business-Scoped User ID (`recipient`)
+* **Webhooks** - Incoming webhook payloads (messages, statuses, account updates, history sync chunks, and message events such as edit/revoke/order); contacts include `wa_id` and BSUID `user_id`
 * **Embedded Signup** - WhatsApp Business Embedded Signup flow types
 * **Template Management** - WABA message template CRUD operations
 * **Media** - Media handling types
@@ -61,6 +61,7 @@ For detailed information about the WhatsApp Business Platform, see:
 * [Webhook Components](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview)
 * [Message Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
 * [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
+* [Business-Scoped User IDs (BSUID)](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids/)
 * [IndiaMART](https://help.indiamart.com/knowledge-base/lms-crm-integration-v2/)
 * [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/)
 * [Razorpay Webhooks](https://razorpay.com/docs/webhooks/)

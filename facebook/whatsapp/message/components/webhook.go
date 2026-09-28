@@ -14,12 +14,13 @@ type WHValueMetadata struct {
 // value - contact
 type WHValueContact struct {
 	CustomerWhatsAppID string                 `json:"wa_id"`
-	UserID             string                 `json:"user_id"`
+	UserID             string                 `json:"user_id"`// BSUID
 	IdentityHash       string                 `json:"identity_key_hash"`
 	Profile            *WHValueContactProfile `json:"profile"`
 }
 type WHValueContactProfile struct {
-	Name string `json:"name"`
+	Name     string `json:"name"`
+	Username string `json:"username"`
 }
 
 // value - error
@@ -80,9 +81,11 @@ type WHValueMessageBase struct {
 	WhatsAppMessageID string `json:"id"`
 	Type              string `json:"type"`
 	From              string `json:"from"`
+	FromUserID        string `json:"from_user_id"` // BSUID
 	To                string `json:"to"`
 	Timestamp         string `json:"timestamp"`
 	GroupID           string `json:"group_id"`
+	
 }
 
 /*
@@ -200,6 +203,8 @@ type WHValueMessageContact struct {
 	Org       *WHValueMessageContactOrg        `json:"org"`
 	Phones    []WHValueMessageContactPhones    `json:"phones"`
 	URLs      []WHValueMessageContactURLs      `json:"urls"`
+	Vcard     string                           `json:"vcard"`
+	Origin    string                           `json:"origin"`
 }
 type WHValueMessageContactAddresses struct {
 	CountryCode string `json:"country_code"`

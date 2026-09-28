@@ -80,6 +80,7 @@ type WebhookEntryChangesValue struct {
 	StateSync                        []SMBStateSync                           `json:"state_sync"`
 	MessageEchoes                    []WebhookEntryChangesValueMessage        `json:"message_echoes"`
 	History                          []HistoryItem                            `json:"history"`
+	UserIDUpdate                     []components.WHValueUserIDUpdate         `json:"user_id_update"`
 }
 type WebhookEntryChangesValueMessage struct {
 	*components.WHValueMessageBase

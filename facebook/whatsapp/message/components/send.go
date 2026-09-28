@@ -249,10 +249,14 @@ type SendReplyContext struct {
  */
 
 // base -- top level fields required in every message
+// Recipient is a Business-Scoped User ID (BSUID), an alternative to To (a phone
+// number); if both are set, To takes precedence, so callers wanting BSUID routing
+// must omit To. Not honored for authentication-category templates, which require To.
 type SendBase struct {
 	MessagingProduct string `json:"messaging_product"`
 	RecipientType    string `json:"recipient_type"`
-	To               string `json:"to"`
+	To               string `json:"to,omitempty"`
+	Recipient        string `json:"recipient,omitempty"`
 	Type             string `json:"type"`
 }
 
