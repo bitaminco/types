@@ -14,7 +14,8 @@ type WHValueMetadata struct {
 // value - contact
 type WHValueContact struct {
 	CustomerWhatsAppID string                 `json:"wa_id"`
-	UserID             string                 `json:"user_id"`// BSUID
+	UserID             string                 `json:"user_id"`        // BSUID
+	ParentUserID       string                 `json:"parent_user_id"` // parent BSUID, only if enabled
 	IdentityHash       string                 `json:"identity_key_hash"`
 	Profile            *WHValueContactProfile `json:"profile"`
 }
@@ -44,6 +45,8 @@ type WHValueErrorData struct {
 type WHValueStatus struct {
 	WhatsAppMessageID     string                     `json:"id"`
 	CustomerWhatsAppID    string                     `json:"recipient_id"`
+	RecipientUserID       string                     `json:"recipient_user_id"`
+	RecipientParentUserID string                     `json:"recipient_parent_user_id"`
 	BizOpaqueCallbackData string                     `json:"biz_opaque_callback_data"`
 	Status                string                     `json:"status"`
 	Timestamp             string                     `json:"timestamp"`
@@ -81,11 +84,11 @@ type WHValueMessageBase struct {
 	WhatsAppMessageID string `json:"id"`
 	Type              string `json:"type"`
 	From              string `json:"from"`
-	FromUserID        string `json:"from_user_id"` // BSUID
+	FromUserID        string `json:"from_user_id"`        // BSUID
+	FromParentUserID  string `json:"from_parent_user_id"` // parent BSUID, only if enabled
 	To                string `json:"to"`
 	Timestamp         string `json:"timestamp"`
 	GroupID           string `json:"group_id"`
-	
 }
 
 /*
@@ -316,9 +319,25 @@ type WHValueMessageSystem struct {
 	Type          string `json:"type"`
 	WhatsAppID    string `json:"wa_id"`
 	NewWhatsAppID string `json:"new_wa_id"`
+	UserID        string `json:"user_id"`        // new BSUID on type user_changed_user_id
+	ParentUserID  string `json:"parent_user_id"` // new parent BSUID on type user_changed_user_id
 	Identity      string `json:"identity"`
 	Body          string `json:"body"`
 	Customer      string `json:"customer"`
+}
+
+// value - user id update
+// field user_id_update: a user's BSUID changed
+type WHValueUserIDUpdate struct {
+	WhatsAppID   string                     `json:"wa_id"`
+	Detail       string                     `json:"detail"`
+	UserID       *WHValueUserIDUpdateChange `json:"user_id"`
+	ParentUserID *WHValueUserIDUpdateChange `json:"parent_user_id"`
+	Timestamp    string                     `json:"timestamp"`
+}
+type WHValueUserIDUpdateChange struct {
+	Previous string `json:"previous"`
+	Current  string `json:"current"`
 }
 
 // value - errors
