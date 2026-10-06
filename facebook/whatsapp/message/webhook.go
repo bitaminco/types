@@ -11,7 +11,11 @@
  */
 package messages
 
-import components "github.com/bitaminco/types/facebook/whatsapp/message/components"
+import (
+	"encoding/json"
+
+	components "github.com/bitaminco/types/facebook/whatsapp/message/components"
+)
 
 // webhook payload example
 //
@@ -75,12 +79,18 @@ type WebhookEntryChangesValue struct {
 	MaxDailyConversationPerPhone     int                                      `json:"max_daily_conversation_per_phone"`
 	MaxPhoneNumbersPerBusiness       int                                      `json:"max_phone_numbers_per_business"`
 	MaxPhoneNumbersPerWaba           int                                      `json:"max_phone_numbers_per_waba"`
-	MaxDailyConversationsPerBusiness string                                   `json:"max_daily_conversations_per_business"`
+	MaxDailyConversationsPerBusiness int                                      `json:"max_daily_conversations_per_business"`
 	WabaInfo                         *WabaInfo                                `json:"waba_info"`
 	StateSync                        []SMBStateSync                           `json:"state_sync"`
 	MessageEchoes                    []WebhookEntryChangesValueMessage        `json:"message_echoes"`
 	History                          []HistoryItem                            `json:"history"`
 	UserIDUpdate                     []components.WHValueUserIDUpdate         `json:"user_id_update"`
+	Standby                          *Standby                                 `json:"standby"`
+	Decision                         string                                   `json:"decision"`
+	RequestedVerifiedName            string                                   `json:"requested_verified_name"`
+	RejectionReason                  string                                   `json:"rejection_reason"`
+	RestrictionInfo                  []RestrictionInfo                        `json:"restriction_info"`
+	UserPreferences                  []UserPreference                         `json:"user_preferences"`
 }
 type WebhookEntryChangesValueMessage struct {
 	*components.WHValueMessageBase
@@ -153,4 +163,38 @@ type HistoryEditMessage struct {
 	Text    *components.WHValueMessageText    `json:"text"`
 	Type    string                            `json:"type"`
 	Context *components.WHValueMessageContext `json:"context"`
+}
+
+// standby -- traffic while Meta Business Agent holds thread control
+// see: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/standby
+type Standby struct {
+	Contacts      []components.WHValueContact       `json:"contacts"`
+	Messages      []WebhookEntryChangesValueMessage `json:"messages"`
+	MessageEchoes []StandbyMessageEcho              `json:"message_echoes"`
+	Statuses      []components.WHValueStatus        `json:"statuses"`
+}
+
+// agent reply; Message is the raw send request body
+type StandbyMessageEcho struct {
+	WhatsAppMessageID string          `json:"id"`
+	Timestamp         string          `json:"timestamp"`
+	Message           json.RawMessage `json:"message"`
+}
+
+// account_update ACCOUNT_RESTRICTION
+type RestrictionInfo struct {
+	RestrictionType string `json:"restriction_type"`
+	Expiration      int64  `json:"expiration"`
+}
+
+// user_preferences -- marketing_messages stop/resume
+// see: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/user_preferences
+type UserPreference struct {
+	WaID         string `json:"wa_id"`
+	UserID       string `json:"user_id"`        // BSUID
+	ParentUserID string `json:"parent_user_id"` // parent BSUID, only if enabled
+	Detail       string `json:"detail"`
+	Category     string `json:"category"`
+	Value        string `json:"value"`
+	Timestamp    int64  `json:"timestamp"`
 }
