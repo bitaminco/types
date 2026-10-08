@@ -4,10 +4,10 @@ Go type definitions for the Connectors and Platforms.
 
 ## Installation
 
-Requires Go 1.25+ (see `go.mod`). Latest tag: `v1.0.6-beta.2`.
+Requires Go 1.25+ (see `go.mod`). Latest tag: `v1.0.6`.
 
 ```bash
-go get github.com/bitaminco/types@v1.0.6-beta.2
+go get github.com/bitaminco/types@v1.0.6
 ```
 
 Currently consumed by `console-server`.
