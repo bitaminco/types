@@ -4,16 +4,20 @@ Go type definitions for the Connectors and Platforms.
 
 ## Installation
 
+Requires Go 1.25+ (see `go.mod`). Latest tag: `v1.0.6-beta.2`.
+
 ```bash
-go get github.com/bitaminco/types
+go get github.com/bitaminco/types@v1.0.6-beta.2
 ```
+
+Currently consumed by `console-server`.
 
 ## Overview
 
 This package provides strongly-typed Go structs for working with messaging platform APIs, including:
 
 - **Message Sending (Template & Regular)** - Regular messages (text, media, interactive) and template messages; send via phone number (`to`) or Business-Scoped User ID (`recipient`)
-- **Webhooks** - Incoming webhook payloads (messages, statuses, account updates, history sync chunks, and message events such as edit/revoke/order); contacts include `wa_id` and BSUID `user_id`
+- **Webhooks** - Incoming webhook payloads (messages, statuses, account updates incl. restrictions, account review decisions, display name updates, user preferences, standby (Meta Business Agent) traffic, history sync chunks, and message events such as edit/revoke/order); contacts include `wa_id` and BSUID `user_id`
 - **Embedded Signup** - WhatsApp Business Embedded Signup flow types
 - **Template Management** - WABA message template CRUD operations
 - **Media** - Media handling types
@@ -28,19 +32,21 @@ github.com/bitaminco/types/
 ├── facebook/
 │   ├── catalog.go              # Facebook catalog types
 │   ├── pagination.go           # Graph API pagination
+│   ├── success.go              # Generic `success` response
 │   └── whatsapp/
 │       ├── embedded_signup/    # Embedded signup event types
-│       ├── message/
+│       ├── message/            # package `messages`
 │       │   ├── regular/        # Regular message send types
 │       │   ├── template/       # Template message send types
-│       │   ├── components/     # Shared message components
-│       │   ├── webhook.go      # Webhook payload types
+│       │   ├── components/     # Shared send/webhook components
+│       │   ├── webhook.go      # Webhook payload types (incl. Standby, RestrictionInfo, UserPreference)
+│       │   ├── incoming_message.go # Stored/frontend incoming message payload
 │       │   └── mark_as_read.go
-│       ├── phone/              # Phone and media types
-│       └── waba/               # WABA template management
+│       ├── phone/              # Media upload/URL types
+│       └── waba/               # WABA account, phone numbers, template management
 │
 ├── indiamart/
-│    └── webhook.go             # IndiaMART webhook payload types
+│   └── webhook.go             # IndiaMART webhook payload types
 │
 ├── zoho/
 │   ├── common.go               # Generic record request/response and pagination types
