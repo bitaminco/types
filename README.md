@@ -14,60 +14,145 @@ Currently consumed by `console-server`.
 
 ## Overview
 
-This package provides strongly-typed Go structs for working with messaging platform APIs, including:
+This package provides strongly-typed Go structs for the platforms Bitamin talks to. Each platform is a directory named after its value in the `core.platform_type` enum of the database, and every platform directory has the same files:
 
-- **Message Sending (Template & Regular)** - Regular messages (text, media, interactive) and template messages; send via phone number (`to`) or Business-Scoped User ID (`recipient`)
-- **Webhooks** - Incoming webhook payloads (messages, statuses, account updates incl. restrictions, account review decisions, display name updates, user preferences, standby (Meta Business Agent) traffic, history sync chunks, and message events such as edit/revoke/order); contacts include `wa_id` and BSUID `user_id`
-- **Embedded Signup** - WhatsApp Business Embedded Signup flow types
-- **Template Management** - WABA message template CRUD operations
-- **Media** - Media handling types
-- **IndiaMART Webhooks** - Lead Manager CRM push webhook payload types
-- **Zoho CRM** - Embedded signup, lead/account records, and custom field operation types
-- **Razorpay** - Payment order creation and webhook event payload types
+| File | Holds |
+|------|-------|
+| `auth.go` | `Platform`, `AuthType`, and `AuthConfig` (the decrypted `auth_config` of `core.organization_platform_credentials`), plus token exchange and embedded signup types |
+| `bot.go` | The bot node subtypes of the platform (`core.bot_nodes.subtype`) and the `config` of each |
+| `custom.go` | Types Bitamin defines on top of the platform, as opposed to the provider's wire format |
+| `pagination.go` | How the provider pages its list responses |
+| `message/` | Messaging platforms only: `send.go` (requests and responses) and `webhook.go` (incoming payloads) |
+
+Anything else in a platform directory is one file per provider resource (`templates.go`, `order.go`, `records.go`, ...).
+
+What each platform covers:
+
+- **core** - Platform, auth type and connection protocol values; the bot node model (`NodeType`, `NodeSubtype`), the `trigger` subtype shared by every platform, and the subtypes and config of condition and operation nodes
+- **facebook** - Graph API token types, pagination, catalogs
+- **whatsapp** - Embedded signup, WABA accounts, phone numbers, template management, media; messages: regular and template sends (by phone number `to` or Business-Scoped User ID `recipient`), read receipts, and webhooks (messages, statuses, account updates incl. restrictions, account review decisions, display name updates, user preferences, standby (Meta Business Agent) traffic, history sync chunks, and message events such as edit/revoke/order; contacts include `wa_id` and BSUID `user_id`)
+- **instagram** - Business login token types; messages: text, media, templates, quick replies, reactions and private replies, and webhooks (messages, postbacks, reactions, reads, referrals, edits, comments and mentions)
+- **rcs** - Jio agent credentials, file upload, capabilities; messages typed against the Google RBM API shape: agent messages (text, files, rich cards, carousels, suggestions), agent events, and webhooks (user messages and events)
+- **email** - Amazon SES v2: send requests (simple, raw, template), and the SNS webhook envelope with SES events (delivery, bounce, complaint, open, click, ...) and received emails
+- **razorpay** - Credentials, order creation, payment webhooks
+- **zoho** - OAuth credentials and embedded signup, lead/account records, lead conversion, custom fields
+- **indiamart** - Credentials, Lead Manager CRM push webhook payloads, lead types
 
 ## Package Structure
 
 ```
 github.com/bitaminco/types/
-├── facebook/
-│   ├── catalog.go              # Facebook catalog types
-│   ├── pagination.go           # Graph API pagination
-│   ├── success.go              # Generic `success` response
-│   └── whatsapp/
-│       ├── embedded_signup/    # Embedded signup event types
-│       ├── message/            # package `messages`
-│       │   ├── regular/        # Regular message send types
-│       │   ├── template/       # Template message send types
-│       │   ├── components/     # Shared send/webhook components
-│       │   ├── webhook.go      # Webhook payload types (incl. Standby, RestrictionInfo, UserPreference)
-│       │   ├── incoming_message.go # Stored/frontend incoming message payload
-│       │   └── mark_as_read.go
-│       ├── phone/              # Media upload/URL types
-│       └── waba/               # WABA account, phone numbers, template management
+├── core/
+│   ├── platform.go             # Platform values (core.platform_type)
+│   ├── auth.go                 # AuthType and ConnectionProtocol values
+│   └── bot.go                  # Node types, trigger, condition and operation subtypes and config
 │
-├── indiamart/
-│   └── webhook.go             # IndiaMART webhook payload types
+├── facebook/
+│   ├── auth.go                 # AuthConfig, access token and debug token responses
+│   ├── bot.go                  # (no subtypes yet)
+│   ├── custom.go               # (none yet)
+│   ├── pagination.go           # Graph API pagination
+│   ├── catalog.go              # Facebook catalog types
+│   └── success.go              # Generic `success` response
+│
+├── whatsapp/
+│   ├── auth.go                 # AuthConfig, embedded signup event types
+│   ├── bot.go                  # trigger, send_message, send_template
+│   ├── custom.go               # MessageType, stored/frontend incoming message payload
+│   ├── pagination.go           # Graph API pagination
+│   ├── account.go              # WABA accounts
+│   ├── phones.go               # WABA phone numbers
+│   ├── templates.go            # Template management
+│   ├── media.go                # Media upload/URL types
+│   └── message/
+│       ├── send.go             # Regular and template send types, send components, response
+│       ├── webhook.go          # Webhook payload types (incl. Standby, RestrictionInfo, UserPreference)
+│       ├── webhook_components.go # Webhook value components
+│       └── read.go             # Read receipt and typing indicator
+│
+├── instagram/
+│   ├── auth.go                 # AuthConfig, business login token responses
+│   ├── bot.go                  # trigger, send_message
+│   ├── custom.go               # (none yet)
+│   ├── pagination.go           # Graph API pagination
+│   └── message/
+│       ├── send.go             # Send request, attachments, templates, quick replies, response
+│       └── webhook.go          # Messaging and comment webhook payload types
+│
+├── rcs/
+│   ├── auth.go                 # AuthConfig of a Jio agent
+│   ├── bot.go                  # trigger, send_message
+│   ├── custom.go               # MessageType
+│   ├── pagination.go           # (none yet)
+│   ├── media.go                # File upload
+│   ├── capabilities.go         # Features a phone number supports
+│   └── message/
+│       ├── send.go             # Agent message, rich cards, suggestions, response
+│       ├── webhook.go          # Webhook envelope, user messages and events
+│       └── read.go             # Agent events (read, typing)
+│
+├── email/
+│   ├── auth.go                 # AuthConfig for Amazon SES
+│   ├── bot.go                  # trigger, send_message
+│   ├── custom.go               # (none yet)
+│   ├── pagination.go           # NextToken / PageSize
+│   └── message/
+│       ├── send.go             # SES v2 SendEmail request and response
+│       └── webhook.go          # SNS envelope, SES events, received emails
+│
+├── razorpay/
+│   ├── auth.go                 # AuthConfig (keys, webhook secret, mode)
+│   ├── bot.go                  # trigger, create_order
+│   ├── custom.go               # (none yet)
+│   ├── pagination.go           # Collection list response
+│   ├── order.go                # Order creation request/response types
+│   └── webhook.go              # Payment webhook payload types and events
 │
 ├── zoho/
-│   ├── common.go               # Generic record request/response and pagination types
-│   ├── custom.go               # Custom field create request/response types
-│   ├── embedded_signup.go      # Zoho embedded signup token exchange types
-│   └── records.go              # Lead/account record and lead conversion types
+│   ├── auth.go                 # AuthConfig, embedded signup token exchange types
+│   ├── bot.go                  # trigger and lead/contact/account subtypes
+│   ├── custom.go               # BusinessType
+│   ├── pagination.go           # `info` pagination object
+│   ├── records.go              # Record request/response, lead/account records, lead conversion
+│   └── fields.go               # Custom field create request/response types
 │
-└── razorpay/
-    ├── order.go                # Razorpay order creation request/response types
-    └── webhook.go              # Razorpay payment webhook payload types
+└── indiamart/
+    ├── auth.go                 # AuthConfig (api key)
+    ├── bot.go                  # trigger
+    ├── custom.go               # LeadType
+    ├── pagination.go           # (none yet)
+    └── webhook.go              # Webhook payload types and query types
 ```
+
+## Migrating from v1.0.x
+
+The layout above replaces the `facebook/whatsapp/...` tree of `v1.0.6` and earlier. Type names, fields and JSON tags are unchanged; only the import paths (and so the package a type is in) changed.
+
+| Old import path | New import path |
+|-----------------|-----------------|
+| `types/facebook/whatsapp/message` | `types/whatsapp/message` (`IncomingMessagePayload`, `IncomingMessagePayloadData`: `types/whatsapp`) |
+| `types/facebook/whatsapp/message/components` | `types/whatsapp/message` |
+| `types/facebook/whatsapp/message/regular` | `types/whatsapp/message` |
+| `types/facebook/whatsapp/message/template` | `types/whatsapp/message` |
+| `types/facebook/whatsapp/waba` | `types/whatsapp` |
+| `types/facebook/whatsapp/phone` | `types/whatsapp` |
+| `types/facebook/whatsapp/embedded_signup` | `types/whatsapp` (`AccessTokenResponse`, `DebugTokenResponse`, `GranularScopes`: `types/facebook`) |
+| `types/facebook`, `types/zoho`, `types/razorpay`, `types/indiamart` | unchanged |
 
 ## API Reference
 
-For detailed information about the WhatsApp Business Platform, see:
+For detailed information about the platforms, see:
 
 - [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)
 - [Webhook Components](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview)
 - [Message Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
 - [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
 - [Business-Scoped User IDs (BSUID)](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids/)
+- [Instagram Messaging API](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/messaging-api)
+- [Instagram Webhooks](https://developers.facebook.com/docs/instagram-platform/webhooks)
+- [RCS Business Messaging](https://developers.google.com/business-communications/rcs-business-messaging/reference/rest)
+- [Amazon SES API v2](https://docs.aws.amazon.com/ses/latest/APIReference-V2/Welcome.html)
+- [Amazon SES event contents](https://docs.aws.amazon.com/ses/latest/dg/event-publishing-retrieving-sns-contents.html)
 - [IndiaMART](https://help.indiamart.com/knowledge-base/lms-crm-integration-v2/)
 - [Zoho CRM](https://www.zoho.com/crm/developer/docs/api/v8/)
 - [Razorpay Webhooks](https://razorpay.com/docs/webhooks/)

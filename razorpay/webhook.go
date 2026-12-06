@@ -3,6 +3,12 @@ package razorpay
 // razorpay webhook payload example
 // reference: https://razorpay.com/docs/webhooks/payloads/payments/
 
+// value of Webhook.Event for the payment events bitamin handles
+const (
+	WebhookEventPaymentCaptured = "payment.captured"
+	WebhookEventPaymentFailed   = "payment.failed"
+)
+
 // Webhook is the payload Razorpay POSTs for a payment event, verified against
 // the X-Razorpay-Signature header before use.
 type Webhook struct {

@@ -1,4 +1,28 @@
+/*
+ * records of a zoho crm module (leads, accounts, contacts)
+ * see: https://www.zoho.com/crm/developer/docs/api/v8/
+ */
+
 package zoho
+
+// record write request
+type RecordWriteRequest[T any] struct {
+	Data []T `json:"data"`
+}
+
+// records response
+type RecordsResponse[T any] struct {
+	Data []T        `json:"data"`
+	Info Pagination `json:"info"`
+}
+
+// record action status
+type RecordActionStatus struct {
+	Code    string         `json:"code"`
+	Message string         `json:"message"`
+	Status  string         `json:"status"`
+	Details map[string]any `json:"details"`
+}
 
 // owner
 type Owner struct {

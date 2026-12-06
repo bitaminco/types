@@ -10,6 +10,15 @@ type Webhook struct {
 	Response *Response `json:"RESPONSE"`
 }
 
+// value of Response.QueryType: the kind of lead
+const (
+	QueryTypeDirectEnquiry   = "W"
+	QueryTypeBuyLead         = "B"
+	QueryTypePNSCall         = "P"
+	QueryTypeCatalogView     = "BIZ"
+	QueryTypeWhatsappEnquiry = "WA"
+)
+
 // response
 type Response struct {
 	UniqueQueryID    string `json:"UNIQUE_QUERY_ID"`
