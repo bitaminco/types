@@ -35,6 +35,6 @@ const (
 	PlatformIndiamart Platform = "indiamart"
 	PlatformMySQL     Platform = "mysql"
 	PlatformPostgres  Platform = "postgres"
-	PlatformCRM       Platform = "crm"    // bitamin's own crm
-	PlatformCustom    Platform = "custom" // a system with no entry of its own
+	PlatformBitamin   Platform = "bitamin" // bitamin's own platform
+	PlatformCustom    Platform = "custom"  // a system with no entry of its own
 )

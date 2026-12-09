@@ -37,6 +37,7 @@ What each platform covers:
 - **razorpay** - Credentials, order creation, payment webhooks
 - **zoho** - OAuth credentials and embedded signup, lead/account records, lead conversion, custom fields
 - **indiamart** - Credentials, Lead Manager CRM push webhook payloads, lead types
+- **postgres** - Connection details of an organization's own database
 
 ## Package Structure
 
@@ -116,12 +117,18 @@ github.com/bitaminco/types/
 │   ├── records.go              # Record request/response, lead/account records, lead conversion
 │   └── fields.go               # Custom field create request/response types
 │
-└── indiamart/
-    ├── auth.go                 # AuthConfig (api key)
-    ├── bot.go                  # trigger
-    ├── custom.go               # LeadType
-    ├── pagination.go           # (none yet)
-    └── webhook.go              # Webhook payload types and query types
+├── indiamart/
+│   ├── auth.go                 # AuthConfig (api key)
+│   ├── bot.go                  # trigger
+│   ├── custom.go               # LeadType
+│   ├── pagination.go           # (none yet)
+│   └── webhook.go              # Webhook payload types and query types
+│
+└── postgres/
+    ├── auth.go                 # AuthConfig (host, port, database, user, password, ssl mode)
+    ├── bot.go                  # (no subtypes yet)
+    ├── custom.go               # (none yet)
+    └── pagination.go           # (none)
 ```
 
 ## Migrating from v1.0.x
