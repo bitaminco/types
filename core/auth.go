@@ -24,6 +24,7 @@ const (
 type ConnectionProtocol string
 
 const (
-	ConnectionProtocolHTTPS ConnectionProtocol = "https"
-	ConnectionProtocolMCP   ConnectionProtocol = "mcp"
+	ConnectionProtocolHTTPS    ConnectionProtocol = "https"
+	ConnectionProtocolMCP      ConnectionProtocol = "mcp"
+	ConnectionProtocolPostgres ConnectionProtocol = "postgres" // the postgres wire protocol
 )
