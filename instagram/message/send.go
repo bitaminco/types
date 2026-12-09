@@ -21,8 +21,9 @@ package message
  */
 
 // main type to send a message via the instagram api
-// a message:  'recipient' and 'message' (and 'reply_to' to reply to a message)
-// a reaction: 'recipient', 'sender_action' and 'payload'
+// a message:     'recipient' and 'message' (and 'reply_to' to reply to a message)
+// a reaction:    'recipient', 'sender_action' (react / unreact) and 'payload'
+// typing / seen: 'recipient' and 'sender_action' (typing_on, typing_off, mark_seen)
 type SendRequest struct {
 	Recipient    *SendRecipient       `json:"recipient"`
 	Message      *SendMessage         `json:"message,omitempty"`
@@ -33,8 +34,11 @@ type SendRequest struct {
 
 // values of 'sender_action'
 const (
-	SenderActionReact   = "react"
-	SenderActionUnreact = "unreact"
+	SenderActionReact     = "react"
+	SenderActionUnreact   = "unreact"
+	SenderActionTypingOn  = "typing_on"
+	SenderActionTypingOff = "typing_off"
+	SenderActionMarkSeen  = "mark_seen"
 )
 
 // recipient
@@ -140,6 +144,9 @@ type SendButton struct {
 	Payload string `json:"payload,omitempty"`
 }
 
+// value of 'content_type' of a quick reply
+const QuickReplyContentTypeText = "text"
+
 // quick reply
 // 'content_type' is always "text"
 // 'payload' is returned in the message webhook when the reply is tapped
@@ -163,17 +170,20 @@ type SendResponse struct {
 
 // response object on success
 // 'recipient_id' is the instagram-scoped id of the user (IGSID)
+// a sender action answers only 'recipient_id'
 type SendResponseSuccess struct {
 	RecipientID        string `json:"recipient_id"`
 	InstagramMessageID string `json:"message_id"`
 }
 
 // error response
+// 'is_transient' - meta flags the error as temporary, worth a retry
 // see: https://developers.facebook.com/docs/graph-api/guides/error-handling
 type SendResponseError struct {
 	Message      string `json:"message"`
 	Type         string `json:"type"`
 	Code         int    `json:"code"`
 	ErrorSubcode int    `json:"error_subcode"`
+	IsTransient  bool   `json:"is_transient"`
 	FBtraceID    string `json:"fbtrace_id"`
 }

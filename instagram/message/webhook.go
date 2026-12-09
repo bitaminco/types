@@ -66,6 +66,7 @@ type WHUser struct {
  * messaging - message
  * 'is_echo'        - sent by the account itself
  * 'is_deleted'     - the user deleted the message
+ * 'is_self'        - a test message the account sent to itself
  * 'is_unsupported' - the message holds media the api does not support
  * 'quick_reply'    - the user tapped a quick reply
  * 'referral'       - the user came from a click-to-instagram-direct ad
@@ -98,6 +99,23 @@ type WHMessageAttachment struct {
 type WHMessageAttachmentPayload struct {
 	URL string `json:"url"`
 }
+
+// values of the 'type' of a webhook attachment
+// 'share' and 'reel' are older names of 'ig_post' and 'ig_reel'
+const (
+	WHAttachmentTypeImage        = "image"
+	WHAttachmentTypeAudio        = "audio"
+	WHAttachmentTypeVideo        = "video"
+	WHAttachmentTypeFile         = "file"
+	WHAttachmentTypeMedia        = "media"
+	WHAttachmentTypeShare        = "share"
+	WHAttachmentTypeIgPost       = "ig_post"
+	WHAttachmentTypeIgReel       = "ig_reel"
+	WHAttachmentTypeReel         = "reel"
+	WHAttachmentTypeStory        = "story"
+	WHAttachmentTypeIgStory      = "ig_story"
+	WHAttachmentTypeStoryMention = "story_mention"
+)
 
 // message - quick reply
 type WHMessageQuickReply struct {
@@ -161,6 +179,12 @@ type WHReaction struct {
 	Emoji              string `json:"emoji"`
 }
 
+// values of 'action' of a reaction
+const (
+	WHReactionActionReact   = "react"
+	WHReactionActionUnreact = "unreact"
+)
+
 // messaging - message edit
 // the user edited a message; 'num_edit' counts the edits of the message
 type WHMessageEdit struct {
@@ -175,6 +199,13 @@ type WebhookChange struct {
 	Field string         `json:"field"`
 	Value *WHChangeValue `json:"value"`
 }
+
+// values of 'field' of a change
+const (
+	WHChangeFieldComments     = "comments"
+	WHChangeFieldLiveComments = "live_comments"
+	WHChangeFieldMentions     = "mentions"
+)
 
 // changes - value
 // comments and live_comments: 'from', 'media', 'parent_id', 'text' and the id

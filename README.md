@@ -31,7 +31,7 @@ What each platform covers:
 - **core** - Platform, auth type and connection protocol values; the bot node model (`NodeType`, `NodeSubtype`), the `trigger` subtype shared by every platform, and the subtypes and config of condition and operation nodes
 - **facebook** - Graph API token types, pagination, catalogs
 - **whatsapp** - Embedded signup, WABA accounts, phone numbers, template management, media; messages: regular and template sends (by phone number `to` or Business-Scoped User ID `recipient`), read receipts, and webhooks (messages, statuses, account updates incl. restrictions, account review decisions, display name updates, user preferences, standby (Meta Business Agent) traffic, history sync chunks, and message events such as edit/revoke/order; contacts include `wa_id` and BSUID `user_id`)
-- **instagram** - Business login token types; messages: text, media, templates, quick replies, reactions and private replies, and webhooks (messages, postbacks, reactions, reads, referrals, edits, comments and mentions)
+- **instagram** - Message type and other enum values of the database, business login token types, unified login account lookup and webhook subscription fields, user profile, comment replies and moderation, messenger profile (ice breakers, persistent menu); messages: text, media, templates, quick replies, reactions, sender actions and private replies, and webhooks (messages, postbacks, reactions, reads, referrals, edits, comments and mentions)
 - **rcs** - Jio agent credentials, file upload, capabilities; messages typed against the Google RBM API shape: agent messages (text, files, rich cards, carousels, suggestions), agent events, and webhooks (user messages and events)
 - **email** - Amazon SES v2: send requests (simple, raw, template), and the SNS webhook envelope with SES events (delivery, bounce, complaint, open, click, ...) and received emails
 - **razorpay** - Credentials, order creation, payment webhooks
@@ -73,10 +73,14 @@ github.com/bitaminco/types/
 ├── instagram/
 │   ├── auth.go                 # AuthConfig, business login token responses
 │   ├── bot.go                  # trigger, send_message
-│   ├── custom.go               # (none yet)
+│   ├── custom.go               # MessageType, StoryInteraction, ResponseType, ReactionBy
 │   ├── pagination.go           # Graph API pagination
+│   ├── account.go              # Client business, assigned accounts, account fields, webhook subscription fields
+│   ├── users.go                # User profile
+│   ├── comments.go             # Comment replies and fields
+│   ├── messenger_profile.go    # Ice breakers and persistent menu
 │   └── message/
-│       ├── send.go             # Send request, attachments, templates, quick replies, response
+│       ├── send.go             # Send request, attachments, templates, quick replies, sender actions, response
 │       └── webhook.go          # Messaging and comment webhook payload types
 │
 ├── rcs/

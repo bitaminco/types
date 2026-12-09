@@ -1,10 +1,12 @@
 /*
  * how bitamin connects to instagram
  *
- * an organization's instagram accounts are returned by facebook's embedded
- * signup ('instagram_account_ids' of whatsapp.ESMessageEventData) and belong
- * to its facebook business portfolio, so they are reached with the facebook
- * token (see facebook/auth.go)
+ * instagram api with unified login: the client shares instagram accounts of
+ * its facebook business portfolio at login (embedded signup also reports them
+ * in 'instagram_account_ids' of whatsapp.ESMessageEventData); they are listed
+ * with GET /me/assigned_instagram_accounts (see account.go) and reached on
+ * graph.facebook.com with the portfolio's facebook token (see facebook/auth.go),
+ * stored under the 'facebook' platform, not under Platform below
  *
  * an instagram professional account can also be connected on its own, with
  * business login for instagram: the token types of that flow are below
@@ -21,10 +23,12 @@ import (
 // platform name in core.platform_type
 const Platform = core.PlatformInstagram
 
-// auth type in core.organization_platform_credentials
+// auth type in core.organization_platform_credentials, for an account
+// connected with business login for instagram
 const AuthType = facebook.AuthType
 
-// decrypted 'auth_config' of core.organization_platform_credentials
+// decrypted 'auth_config' of core.organization_platform_credentials, for an
+// account connected with business login for instagram
 type AuthConfig = facebook.AuthConfig
 
 //
