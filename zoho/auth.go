@@ -13,7 +13,9 @@ import "github.com/bitaminco/types/core"
 const Platform = core.PlatformZoho
 
 // auth type in core.organization_platform_credentials
-const AuthType = core.AuthTypeOAuth2
+// the access token is used as an api key (sent as a bearer token)
+// replace it whenever it renews it with the refresh token
+const AuthType = core.AuthTypeAPIKey
 
 // decrypted 'auth_config' of core.organization_platform_credentials
 // 'api_domain' and 'accounts_server' depend on the data center of the

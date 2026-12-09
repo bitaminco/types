@@ -14,7 +14,8 @@ import "github.com/bitaminco/types/core"
 const Platform = core.PlatformRazorpay
 
 // auth type in core.organization_platform_credentials
-const AuthType = core.AuthTypeBasic
+// the key id and key secret are an api key pair (sent as basic auth, see above)
+const AuthType = core.AuthTypeAPIKey
 
 // which of the organization's razorpay keys are in use
 type Mode string
