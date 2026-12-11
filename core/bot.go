@@ -145,9 +145,13 @@ type NodeStoreActionConfig struct {
 	Function string          `json:"function,omitempty"`
 }
 
-// config of a function node -- run a named function of the bot
+// config of a function node -- a function of the bot, kept in the node itself
+// 'name' is what the function is called in the bot editor
+// 'function' is its go source, run against the conversation store when the
+// node is reached
 type NodeFunctionConfig struct {
-	Name string `json:"name"`
+	Name     string `json:"name"`
+	Function string `json:"function"`
 }
 
 // when a scheduler node resumes the bot
