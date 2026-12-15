@@ -28,7 +28,7 @@ Anything else in a platform directory is one file per provider resource (`templa
 
 What each platform covers:
 
-- **core** - Platform, auth type and connection protocol values; the bot node model (`NodeType`, `NodeSubtype`), the `trigger` subtype shared by every platform, and the subtypes and config of condition and operation nodes
+- **core** - Platform, auth type and connection protocol values; wallet token type, transaction type and source values; the bot node model (`NodeType`, `NodeSubtype`), the `trigger` subtype shared by every platform, and the subtypes and config of condition and operation nodes
 - **facebook** - Graph API token types, pagination, catalogs
 - **whatsapp** - Embedded signup, WABA accounts, phone numbers, template management, media; messages: regular and template sends (by phone number `to` or Business-Scoped User ID `recipient`), read receipts, and webhooks (messages, statuses, account updates incl. restrictions, account review decisions, display name updates, user preferences, standby (Meta Business Agent) traffic, history sync chunks, and message events such as edit/revoke/order; contacts include `wa_id` and BSUID `user_id`)
 - **instagram** - Business login token types; messages: text, media, templates, quick replies, reactions and private replies, and webhooks (messages, postbacks, reactions, reads, referrals, edits, comments and mentions)
@@ -38,6 +38,7 @@ What each platform covers:
 - **zoho** - OAuth credentials and embedded signup, lead/account records, lead conversion, custom fields
 - **indiamart** - Credentials, Lead Manager CRM push webhook payloads, lead types
 - **postgres** - Connection details of an organization's own database
+- **tally**, **busy** - Connector credentials (api key) checked by the wamd server
 
 ## Package Structure
 
@@ -46,6 +47,7 @@ github.com/bitaminco/types/
 ├── core/
 │   ├── platform.go             # Platform values (core.platform_type)
 │   ├── auth.go                 # AuthType and ConnectionProtocol values
+│   ├── wallet.go               # TokenType, WalletTransactionType, WalletSource values
 │   └── bot.go                  # Node types, trigger, condition and operation subtypes and config
 │
 ├── facebook/
@@ -123,6 +125,12 @@ github.com/bitaminco/types/
 │   ├── custom.go               # LeadType
 │   ├── pagination.go           # (none yet)
 │   └── webhook.go              # Webhook payload types and query types
+│
+├── tally/
+│   └── auth.go                 # AuthConfig (api key the Tally connector sends to wamd)
+│
+├── busy/
+│   └── auth.go                 # AuthConfig (api key the Busy connector sends to wamd)
 │
 └── postgres/
     ├── auth.go                 # AuthConfig (host, port, database, user, password, ssl mode)
