@@ -14,6 +14,8 @@
  */
 package components
 
+import "encoding/json"
+
 /*
  *
  * template
@@ -44,8 +46,9 @@ type SendComponentWithCards struct {
 }
 
 // card
+// card_index is zero-based and required: no omitempty, or the first card loses it
 type SendCard struct {
-	CardIndex  int                    `json:"card_index,omitempty"`
+	CardIndex  int                    `json:"card_index"`
 	Components []SendComponentInCards `json:"components,omitempty"`
 }
 
@@ -232,9 +235,10 @@ type SendContactsURLs struct {
 }
 
 // reaction
+// an empty emoji removes the reaction: no omitempty
 type SendReaction struct {
 	WhatsAppMessageID string `json:"message_id,omitempty"`
-	Emoji             string `json:"emoji,omitempty"`
+	Emoji             string `json:"emoji"`
 }
 
 // reply
@@ -254,7 +258,7 @@ type SendReplyContext struct {
 // must omit To. Not honored for authentication-category templates, which require To.
 type SendBase struct {
 	MessagingProduct string `json:"messaging_product"`
-	RecipientType    string `json:"recipient_type"`
+	RecipientType    string `json:"recipient_type,omitempty"`
 	To               string `json:"to,omitempty"`
 	Recipient        string `json:"recipient,omitempty"`
 	Type             string `json:"type"`
@@ -278,9 +282,11 @@ type SendAction struct {
 	Buttons                    []SendActionButtons   `json:"buttons,omitempty"`
 	Sections                   []SendSection         `json:"sections,omitempty"`
 	Cards                      []SendInteractiveCard `json:"cards,omitempty"`
+	FlowToken                  string                `json:"flow_token,omitempty"`       // template flow button
+	FlowActionData             json.RawMessage       `json:"flow_action_data,omitempty"` // template flow button
 }
 type SendInteractiveCard struct {
-	CardIndex int         `json:"card_index,omitempty"`
+	CardIndex int         `json:"card_index"`
 	Type      string      `json:"type,omitempty"`
 	Header    *SendHeader `json:"header,omitempty"`
 	Body      *SendBody   `json:"body,omitempty"`
@@ -295,6 +301,15 @@ type SendActionParameters struct {
 	DisplayText                string                               `json:"display_text,omitempty"`
 	ThumbnailProductRetailerID string                               `json:"thumbnail_product_retailer_id,omitempty"`
 	SavedAddresses             []SendActionParametersSavedAddresses `json:"saved_addresses,omitempty"`
+	// flow messages
+	FlowMessageVersion string          `json:"flow_message_version,omitempty"`
+	FlowToken          string          `json:"flow_token,omitempty"`
+	FlowID             string          `json:"flow_id,omitempty"`
+	FlowName           string          `json:"flow_name,omitempty"`
+	FlowCTA            string          `json:"flow_cta,omitempty"`
+	FlowAction         string          `json:"flow_action,omitempty"`
+	FlowActionPayload  json.RawMessage `json:"flow_action_payload,omitempty"`
+	Mode               string          `json:"mode,omitempty"`
 }
 type SendActionParametersSavedAddresses struct {
 	ID    string                       `json:"id,omitempty"`
@@ -344,6 +359,7 @@ type SendProductItems struct {
 /*
  * media: audio, document, image, sticker, video
  * audio does not have caption or filename
+ * voice is for audio only: true sends it as a voice note
  * image does not have filename
  * video does not have filename
  * sticker does not have caption or filename
@@ -353,6 +369,7 @@ type SendMedia struct {
 	Link     string `json:"link,omitempty"`
 	Caption  string `json:"caption,omitempty"`
 	Filename string `json:"filename,omitempty"`
+	Voice    bool   `json:"voice,omitempty"`
 	Size     int    `json:"-"`
 }
 
@@ -391,6 +408,7 @@ type SendResponseSuccess struct {
 }
 type SendResponseSuccessContacts struct {
 	Input      string `json:"input"`
+	UserID     string `json:"user_id"` // BSUID
 	WhatsAppID string `json:"wa_id"`
 }
 type SendResponseSuccessMessages struct {
