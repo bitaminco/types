@@ -6,7 +6,7 @@
  * see: https://developers.facebook.com/documentation/business-messaging/whatsapp/typing-indicators
  */
 
-package message
+package messages
 
 // request body example
 //

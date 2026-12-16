@@ -26,21 +26,21 @@ var NodeSubtypes = []core.NodeSubtype{
 }
 
 // config of a send_message node -- send a regular message to the user
-// 'message_object' is the body of the send request (message.SendRegular)
+// 'message_object' is the body of the send request (regular.RegularSendRequest)
 // without its recipient; it is kept raw as its values may hold store
 // placeholders ("{{store.name}}") until the node runs
 type NodeSendMessageConfig struct {
-	MessageType   MessageType     `json:"message_type"`
+	MessageType   string          `json:"message_type"`
 	MessageObject json.RawMessage `json:"message_object"`
 }
 
 // config of a send_template node -- send an approved template to the user
 // 'template_name' is the name of the template in whatsapp.templates
-// 'message_object' is the body of the send request (message.SendTemplate)
+// 'message_object' is the body of the send request (template.TemplateSendRequest)
 // without its recipient; it is kept raw as its values may hold store
 // placeholders ("{{store.name}}") until the node runs
 type NodeSendTemplateConfig struct {
-	MessageType   MessageType     `json:"message_type"`
+	MessageType   string          `json:"message_type"`
 	TemplateName  string          `json:"template_name"`
 	MessageObject json.RawMessage `json:"message_object"`
 }

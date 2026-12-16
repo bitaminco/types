@@ -1,6 +1,10 @@
-package whatsapp
+package custom
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/bitaminco/types/whatsapp"
+)
 
 /*
  *
@@ -12,7 +16,7 @@ import "encoding/json"
 // see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/template-api#get-version-waba-id-message-templates
 type TemplatesFetchResponse struct {
 	Data   []TemplateDetailsResponse `json:"data"`
-	Paging *Pagination               `json:"paging"`
+	Paging *whatsapp.Pagination      `json:"paging"`
 }
 
 // response type for getting details of a single template

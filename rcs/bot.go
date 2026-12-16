@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 
 	"github.com/bitaminco/types/core"
+	"github.com/bitaminco/types/rcs/custom"
 	"github.com/bitaminco/types/rcs/message"
 )
 
@@ -32,7 +33,7 @@ var NodeSubtypes = []core.NodeSubtype{
 // 'message_traffic_type' is sent next to the content; when left out, the
 // use case of the agent decides
 type NodeSendMessageConfig struct {
-	MessageType        MessageType                `json:"message_type"`
+	MessageType        custom.MessageType         `json:"message_type"`
 	MessageObject      json.RawMessage            `json:"message_object"`
 	MessageTrafficType message.MessageTrafficType `json:"message_traffic_type,omitempty"`
 }

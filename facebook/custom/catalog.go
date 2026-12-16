@@ -1,12 +1,16 @@
-package facebook
+package custom
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"github.com/bitaminco/types/facebook"
+)
 
 // see: https://developers.facebook.com/documentation/ads-commerce/marketing-api/reference/product-catalog
 // response type for getting the list of catalogs
 type CatalogsFetchResponse struct {
-	Data   []Catalog   `json:"data"`
-	Paging *Pagination `json:"paging"`
+	Data   []Catalog            `json:"data"`
+	Paging *facebook.Pagination `json:"paging"`
 }
 
 // Catalog represents a product catalog owned by a business.
@@ -31,9 +35,9 @@ type CatalogCreatePayload struct {
 // see: https://developers.facebook.com/docs/marketing-api/reference/product-item
 // response type for getting the list of products from a product catalog
 type CatalogProductsFetchResponse struct {
-	Data    []CatalogProduct `json:"data"`
-	Paging  *Pagination      `json:"paging"`
-	Summary *json.RawMessage `json:"summary"`
+	Data    []CatalogProduct     `json:"data"`
+	Paging  *facebook.Pagination `json:"paging"`
+	Summary *json.RawMessage     `json:"summary"`
 }
 
 // CatalogProduct represents a product item read back from Facebook's catalog.

@@ -1,13 +1,6 @@
-/*
- * types bitamin defines on top of rcs
- * (not part of the provider's wire format)
- */
+package custom
 
-package rcs
-
-// a value of the 'rcs.message_type' enum of the database
-// bitamin's own classification of a message: the provider tells the kind
-// of a message only by which of its fields is set
+// MessageType classifies RCS messages using the rcs.message_type database enum.
 type MessageType string
 
 const (

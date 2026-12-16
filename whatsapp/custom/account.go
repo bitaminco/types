@@ -1,4 +1,6 @@
-package whatsapp
+package custom
+
+import "github.com/bitaminco/types/whatsapp"
 
 /*
  *
@@ -11,8 +13,8 @@ package whatsapp
 
 // business account details
 type WabaAccountFetchResponse struct {
-	Data   []WabaAccount `json:"data"`
-	Paging *Pagination   `json:"paging"`
+	Data   []WabaAccount        `json:"data"`
+	Paging *whatsapp.Pagination `json:"paging"`
 }
 type WabaAccount struct {
 	ID                         string                  `json:"id"`

@@ -9,7 +9,7 @@ package indiamart
 import "github.com/bitaminco/types/core"
 
 const (
-	// the trigger key is the kind of lead: see LeadType in custom.go
+	// The trigger key is a custom.LeadType.
 	NodeSubtypeTrigger = core.NodeSubtypeTrigger // config: core.NodeTriggerConfig
 )
 

@@ -5,6 +5,8 @@
 
 package zoho
 
+import "github.com/bitaminco/types/zoho/custom"
+
 // record write request
 type RecordWriteRequest[T any] struct {
 	Data []T `json:"data"`
@@ -33,25 +35,25 @@ type Owner struct {
 
 // lead record
 type LeadRecord struct {
-	ID           string       `json:"id,omitempty"`
-	FirstName    string       `json:"First_Name,omitempty"`
-	LastName     string       `json:"Last_Name,omitempty"`
-	Email        string       `json:"Email,omitempty"`
-	Phone        string       `json:"Phone,omitempty"`
-	Company      string       `json:"Company,omitempty"`
-	Owner        *Owner       `json:"Owner,omitempty"`
-	BusinessType BusinessType `json:"Business_Type,omitempty"`
+	ID           string              `json:"id,omitempty"`
+	FirstName    string              `json:"First_Name,omitempty"`
+	LastName     string              `json:"Last_Name,omitempty"`
+	Email        string              `json:"Email,omitempty"`
+	Phone        string              `json:"Phone,omitempty"`
+	Company      string              `json:"Company,omitempty"`
+	Owner        *Owner              `json:"Owner,omitempty"`
+	BusinessType custom.BusinessType `json:"Business_Type,omitempty"`
 }
 
 // account record
 type AccountRecord struct {
-	ID           string       `json:"id,omitempty"`
-	AccountName  string       `json:"Account_Name,omitempty"`
-	Phone        string       `json:"Phone,omitempty"`
-	Website      string       `json:"Website,omitempty"`
-	Industry     string       `json:"Industry,omitempty"`
-	Owner        *Owner       `json:"Owner,omitempty"`
-	BusinessType BusinessType `json:"Business_Type,omitempty"`
+	ID           string              `json:"id,omitempty"`
+	AccountName  string              `json:"Account_Name,omitempty"`
+	Phone        string              `json:"Phone,omitempty"`
+	Website      string              `json:"Website,omitempty"`
+	Industry     string              `json:"Industry,omitempty"`
+	Owner        *Owner              `json:"Owner,omitempty"`
+	BusinessType custom.BusinessType `json:"Business_Type,omitempty"`
 }
 
 // convert lead request

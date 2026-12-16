@@ -9,9 +9,13 @@
  * errors
  * - check in entry.changes.value.errors for the errors
  */
-package message
+package messages
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	components "github.com/bitaminco/types/whatsapp/message/components"
+)
 
 // webhook payload example
 //
@@ -49,71 +53,68 @@ type WebhookEntryChanges struct {
 	Field string                    `json:"field"`
 }
 type WebhookEntryChangesValue struct {
-	MessagingProduct                 string                            `json:"messaging_product"`
-	Metadata                         *WHValueMetadata                  `json:"metadata"`
-	Contacts                         []WHValueContact                  `json:"contacts"`
-	Messages                         []WebhookEntryChangesValueMessage `json:"messages"`
-	Statuses                         []WHValueStatus                   `json:"statuses"`
-	Errors                           []WHValueError                    `json:"errors"`
-	Event                            string                            `json:"event"`
-	MessageTemplateID                int64                             `json:"message_template_id"`
-	MessageTemplateName              string                            `json:"message_template_name"`
-	MessageTemplateLanguage          string                            `json:"message_template_language"`
-	Reason                           string                            `json:"reason"`
-	MessageTemplateCategory          string                            `json:"message_template_category"`
-	PreviousQualityScore             string                            `json:"previous_quality_score"`
-	NewQualityScore                  string                            `json:"new_quality_score"`
-	DisableInfo                      *WHValueTemplateDisableInfo       `json:"disable_info"`
-	OtherInfo                        *WHValueTemplateOtherInfo         `json:"other_info"`
-	RejectionInfo                    *WHValueTemplateRejectionInfo     `json:"rejection_info"`
-	DisplayPhoneNumber               string                            `json:"display_phone_number"`
-	CurrentLimit                     string                            `json:"current_limit"`
-	PreviousCategory                 string                            `json:"previous_category"`
-	NewCategory                      string                            `json:"new_category"`
-	CorrectCategory                  string                            `json:"correct_category"`
-	CategoryUpdateTimestamp          int64                             `json:"category_update_timestamp"`
-	MaxDailyConversationPerPhone     int                               `json:"max_daily_conversation_per_phone"`
-	MaxPhoneNumbersPerBusiness       int                               `json:"max_phone_numbers_per_business"`
-	MaxPhoneNumbersPerWaba           int                               `json:"max_phone_numbers_per_waba"`
-	MaxDailyConversationsPerBusiness json.RawMessage                   `json:"max_daily_conversations_per_business"`
-	WabaInfo                         *WabaInfo                         `json:"waba_info"`
-	StateSync                        []SMBStateSync                    `json:"state_sync"`
-	MessageEchoes                    []WebhookEntryChangesValueMessage `json:"message_echoes"`
-	History                          []HistoryItem                     `json:"history"`
-	UserIDUpdate                     []WHValueUserIDUpdate             `json:"user_id_update"`
-	Standby                          *Standby                          `json:"standby"`
-	Decision                         string                            `json:"decision"`
-	RequestedVerifiedName            string                            `json:"requested_verified_name"`
-	RejectionReason                  string                            `json:"rejection_reason"`
-	RestrictionInfo                  []RestrictionInfo                 `json:"restriction_info"`
-	BanInfo                          json.RawMessage                   `json:"ban_info"`
-	ViolationInfo                    json.RawMessage                   `json:"violation_info"`
-	DisconnectionInfo                json.RawMessage                   `json:"disconnection_info"`
-	UserPreferences                  []UserPreference                  `json:"user_preferences"`
+	MessagingProduct                 string                                   `json:"messaging_product"`
+	Metadata                         *components.WHValueMetadata              `json:"metadata"`
+	Contacts                         []components.WHValueContact              `json:"contacts"`
+	Messages                         []WebhookEntryChangesValueMessage        `json:"messages"`
+	Statuses                         []components.WHValueStatus               `json:"statuses"`
+	Errors                           []components.WHValueError                `json:"errors"`
+	Event                            string                                   `json:"event"`
+	MessageTemplateID                int64                                    `json:"message_template_id"`
+	MessageTemplateName              string                                   `json:"message_template_name"`
+	MessageTemplateLanguage          string                                   `json:"message_template_language"`
+	Reason                           string                                   `json:"reason"`
+	MessageTemplateCategory          string                                   `json:"message_template_category"`
+	PreviousQualityScore             string                                   `json:"previous_quality_score"`
+	NewQualityScore                  string                                   `json:"new_quality_score"`
+	DisableInfo                      *components.WHValueTemplateDisableInfo   `json:"disable_info"`
+	OtherInfo                        *components.WHValueTemplateOtherInfo     `json:"other_info"`
+	RejectionInfo                    *components.WHValueTemplateRejectionInfo `json:"rejection_info"`
+	DisplayPhoneNumber               string                                   `json:"display_phone_number"`
+	CurrentLimit                     string                                   `json:"current_limit"`
+	PreviousCategory                 string                                   `json:"previous_category"`
+	NewCategory                      string                                   `json:"new_category"`
+	CorrectCategory                  string                                   `json:"correct_category"`
+	CategoryUpdateTimestamp          int64                                    `json:"category_update_timestamp"`
+	MaxDailyConversationPerPhone     int                                      `json:"max_daily_conversation_per_phone"`
+	MaxPhoneNumbersPerBusiness       int                                      `json:"max_phone_numbers_per_business"`
+	MaxPhoneNumbersPerWaba           int                                      `json:"max_phone_numbers_per_waba"`
+	MaxDailyConversationsPerBusiness int                                      `json:"max_daily_conversations_per_business"`
+	WabaInfo                         *WabaInfo                                `json:"waba_info"`
+	StateSync                        []SMBStateSync                           `json:"state_sync"`
+	MessageEchoes                    []WebhookEntryChangesValueMessage        `json:"message_echoes"`
+	History                          []HistoryItem                            `json:"history"`
+	UserIDUpdate                     []components.WHValueUserIDUpdate         `json:"user_id_update"`
+	Standby                          *Standby                                 `json:"standby"`
+	Decision                         string                                   `json:"decision"`
+	RequestedVerifiedName            string                                   `json:"requested_verified_name"`
+	RejectionReason                  string                                   `json:"rejection_reason"`
+	RestrictionInfo                  []RestrictionInfo                        `json:"restriction_info"`
+	UserPreferences                  []UserPreference                         `json:"user_preferences"`
 }
 type WebhookEntryChangesValueMessage struct {
-	WHValueMessageBase
-	Context        *WHValueMessageContext     `json:"context"`
-	Text           *WHValueMessageText        `json:"text"`
-	Image          *WHValueMessageImage       `json:"image"`
-	Audio          *WHValueMessageAudio       `json:"audio"`
-	Video          *WHValueMessageVideo       `json:"video"`
-	Document       *WHValueMessageDocument    `json:"document"`
-	Sticker        *WHValueMessageSticker     `json:"sticker"`
-	Location       *WHValueMessageLocation    `json:"location"`
-	Button         *WHValueMessageButton      `json:"button"`
-	Interactive    *WHValueMessageInteractive `json:"interactive"`
-	Order          *WHValueMessageOrder       `json:"order"`
-	Revoke         *WHValueMessageRevoke      `json:"revoke"`
-	Referral       *WHValueMessageReferral    `json:"referral"`
-	Reaction       *WHValueMessageReaction    `json:"reaction"`
-	Identity       *WHValueMessageIdentity    `json:"identity"`
-	System         *WHValueMessageSystem      `json:"system"`
-	Unsupported    *WHValueMessageUnsupported `json:"unsupported"`
-	Contacts       []WHValueMessageContact    `json:"contacts"`
-	Errors         []WHValueMessageError      `json:"errors"`
-	HistoryContext *HistoryContext            `json:"history_context"`
-	Edit           *HistoryEdit               `json:"edit"`
+	*components.WHValueMessageBase
+	Context        *components.WHValueMessageContext     `json:"context"`
+	Text           *components.WHValueMessageText        `json:"text"`
+	Image          *components.WHValueMessageImage       `json:"image"`
+	Audio          *components.WHValueMessageAudio       `json:"audio"`
+	Video          *components.WHValueMessageVideo       `json:"video"`
+	Document       *components.WHValueMessageDocument    `json:"document"`
+	Sticker        *components.WHValueMessageSticker     `json:"sticker"`
+	Location       *components.WHValueMessageLocation    `json:"location"`
+	Button         *components.WHValueMessageButton      `json:"button"`
+	Interactive    *components.WHValueMessageInteractive `json:"interactive"`
+	Order          *components.WHValueMessageOrder       `json:"order"`
+	Revoke         *components.WHValueMessageRevoke      `json:"revoke"`
+	Referral       *components.WHValueMessageReferral    `json:"referral"`
+	Reaction       *components.WHValueMessageReaction    `json:"reaction"`
+	Identity       *components.WHValueMessageIdentity    `json:"identity"`
+	System         *components.WHValueMessageSystem      `json:"system"`
+	Unsupported    *components.WHValueMessageUnsupported `json:"unsupported"`
+	Contacts       []components.WHValueMessageContact    `json:"contacts"`
+	Errors         []components.WHValueMessageError      `json:"errors"`
+	HistoryContext *HistoryContext                       `json:"history_context"`
+	Edit           *HistoryEdit                          `json:"edit"`
 }
 type WabaInfo struct {
 	WabaID                     *string   `json:"waba_id"`
@@ -137,45 +138,40 @@ type SMBStateSyncMetadata struct {
 	Timestamp string `json:"timestamp"`
 }
 type HistoryItem struct {
-	Metadata *HistoryMetadata `json:"metadata"`
-	Threads  []HistoryThread  `json:"threads"`
-	Errors   []WHValueError   `json:"errors"`
+	Metadata *HistoryMetadata          `json:"metadata"`
+	Threads  []HistoryThread           `json:"threads"`
+	Errors   []components.WHValueError `json:"errors"`
 }
 type HistoryMetadata struct {
 	Phase      int `json:"phase"`
 	ChunkOrder int `json:"chunk_order"`
 	Progress   int `json:"progress"`
 }
-
-// ID is the customer's phone, empty when it is hidden: see HistoryContext.UserID
 type HistoryThread struct {
 	ID       string                            `json:"id"`
 	Messages []WebhookEntryChangesValueMessage `json:"messages"`
 }
 type HistoryContext struct {
-	Status       string `json:"status"`
-	FromMe       bool   `json:"from_me"`
-	UserID       string `json:"user_id"`        // BSUID of the customer
-	ParentUserID string `json:"parent_user_id"` // parent BSUID, only if enabled
-	Username     string `json:"username"`
+	Status string `json:"status"`
+	FromMe bool   `json:"from_me"`
 }
 type HistoryEdit struct {
 	Message           *HistoryEditMessage `json:"message"`
 	OriginalMessageID string              `json:"original_message_id"`
 }
 type HistoryEditMessage struct {
-	Text    *WHValueMessageText    `json:"text"`
-	Type    string                 `json:"type"`
-	Context *WHValueMessageContext `json:"context"`
+	Text    *components.WHValueMessageText    `json:"text"`
+	Type    string                            `json:"type"`
+	Context *components.WHValueMessageContext `json:"context"`
 }
 
 // standby -- traffic while Meta Business Agent holds thread control
 // see: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/standby
 type Standby struct {
-	Contacts      []WHValueContact                  `json:"contacts"`
+	Contacts      []components.WHValueContact       `json:"contacts"`
 	Messages      []WebhookEntryChangesValueMessage `json:"messages"`
 	MessageEchoes []StandbyMessageEcho              `json:"message_echoes"`
-	Statuses      []WHValueStatus                   `json:"statuses"`
+	Statuses      []components.WHValueStatus        `json:"statuses"`
 }
 
 // agent reply; Message is the raw send request body
@@ -187,9 +183,8 @@ type StandbyMessageEcho struct {
 
 // account_update ACCOUNT_RESTRICTION
 type RestrictionInfo struct {
-	RestrictionType string          `json:"restriction_type"`
-	Expiration      int64           `json:"expiration"`
-	Remediation     json.RawMessage `json:"remediation"`
+	RestrictionType string `json:"restriction_type"`
+	Expiration      int64  `json:"expiration"`
 }
 
 // user_preferences -- marketing_messages stop/resume

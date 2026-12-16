@@ -1,13 +1,6 @@
-/*
- * types bitamin defines on top of indiamart
- * (not part of indiamart's wire format)
- */
+package custom
 
-package indiamart
-
-// the kind of lead a webhook carries
-// bitamin's name for the 'QUERY_TYPE' code of the lead (see the QueryType
-// constants in webhook.go); it is the trigger key of an indiamart trigger node
+// LeadType identifies the kind of IndiaMART lead that triggers a bot node.
 type LeadType string
 
 const (

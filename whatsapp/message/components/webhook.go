@@ -3,9 +3,7 @@
  * not making use of pointers to check for nil values
  * as pointer management is less efficient
  */
-package message
-
-import "encoding/json"
+package components
 
 // value - metadata
 type WHValueMetadata struct {
@@ -88,9 +86,7 @@ type WHValueMessageBase struct {
 	From              string `json:"from"`
 	FromUserID        string `json:"from_user_id"`        // BSUID
 	FromParentUserID  string `json:"from_parent_user_id"` // parent BSUID, only if enabled
-	To                string `json:"to"`                  // empty when the customer's phone is hidden
-	ToUserID          string `json:"to_user_id"`          // BSUID, on echoes
-	ToParentUserID    string `json:"to_parent_user_id"`   // parent BSUID, only if enabled
+	To                string `json:"to"`
 	Timestamp         string `json:"timestamp"`
 	GroupID           string `json:"group_id"`
 }
@@ -181,11 +177,10 @@ type WHValueMessageButton struct {
 
 // value - message - interactive
 type WHValueMessageInteractive struct {
-	Type                string                                `json:"type"`
-	ButtonReply         *WHValueMessageInteractiveButtonReply `json:"button_reply"`
-	ListReply           *WHValueMessageInteractiveListReply   `json:"list_reply"`
-	NFMReply            *WHValueMessageInteractiveNFMReply    `json:"nfm_reply"`
-	CallPermissionReply json.RawMessage                       `json:"call_permission_reply"`
+	Type        string                                `json:"type"`
+	ButtonReply *WHValueMessageInteractiveButtonReply `json:"button_reply"`
+	ListReply   *WHValueMessageInteractiveListReply   `json:"list_reply"`
+	NFMReply    *WHValueMessageInteractiveNFMReply    `json:"nfm_reply"`
 }
 type WHValueMessageInteractiveButtonReply struct {
 	ID    string `json:"id"`
@@ -321,16 +316,14 @@ type WHValueMessageIdentity struct {
 // their phone number or profile information, this object
 // is included in the messages object
 type WHValueMessageSystem struct {
-	Type                 string `json:"type"`
-	WhatsAppID           string `json:"wa_id"`
-	NewWhatsAppID        string `json:"new_wa_id"`
-	UserID               string `json:"user_id"`                 // new BSUID on type user_changed_user_id
-	ParentUserID         string `json:"parent_user_id"`          // new parent BSUID on type user_changed_user_id
-	PreviousUserID       string `json:"previous_user_id"`        // old BSUID on type user_changed_user_id
-	PreviousParentUserID string `json:"previous_parent_user_id"` // old parent BSUID on type user_changed_user_id
-	Identity             string `json:"identity"`
-	Body                 string `json:"body"`
-	Customer             string `json:"customer"`
+	Type          string `json:"type"`
+	WhatsAppID    string `json:"wa_id"`
+	NewWhatsAppID string `json:"new_wa_id"`
+	UserID        string `json:"user_id"`        // new BSUID on type user_changed_user_id
+	ParentUserID  string `json:"parent_user_id"` // new parent BSUID on type user_changed_user_id
+	Identity      string `json:"identity"`
+	Body          string `json:"body"`
+	Customer      string `json:"customer"`
 }
 
 // value - user id update
@@ -366,7 +359,7 @@ type WHValueMessageErrorData struct {
 // template disable info
 // only included if template disabled
 type WHValueTemplateDisableInfo struct {
-	DisableDate json.RawMessage `json:"disable_date"` // documented as both a string and a number
+	DisableDate string `json:"disable_date"`
 }
 
 // template other info

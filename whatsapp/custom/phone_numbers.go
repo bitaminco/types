@@ -1,4 +1,6 @@
-package whatsapp
+package custom
+
+import "github.com/bitaminco/types/whatsapp"
 
 /*
  *
@@ -9,8 +11,8 @@ package whatsapp
 // get a list of phone numbers for a WhatsApp Business Account
 // see: https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-account/phone-number-management-api
 type PhoneNumbersFetchResponse struct {
-	Data   []PhoneNumber `json:"data"`
-	Paging *Pagination   `json:"paging"`
+	Data   []PhoneNumber        `json:"data"`
+	Paging *whatsapp.Pagination `json:"paging"`
 }
 type PhoneNumber struct {
 	ID                                    string                   `json:"id"`

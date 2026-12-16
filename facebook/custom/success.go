@@ -1,4 +1,4 @@
-package facebook
+package custom
 
 // a response that indicates if the request was successful
 type IsSuccessResponse struct {

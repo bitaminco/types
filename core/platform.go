@@ -4,10 +4,10 @@
  * (github.com/bitaminco/database, migrations/00004_types.sql)
  *
  * every platform that has types in this module is a directory named
- * after its value here, with the same set of files:
+ * after its value here, with the following conventions:
  *   auth.go       - Platform, AuthType, AuthConfig, token exchange / embedded signup
  *   bot.go        - the bot node subtypes of the platform and their config
- *   custom.go     - types bitamin defines on top of the platform (not the provider's wire format)
+ *   custom/       - platform-specific types grouped by resource, such as WhatsApp accounts and media
  *   pagination.go - how the provider pages its list responses
  *   message/      - send and webhook types (messaging platforms only)
  * anything else in the directory is one file per provider resource

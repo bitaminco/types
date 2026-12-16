@@ -1,4 +1,10 @@
-package whatsapp
+package custom
+
+/*
+ *
+ * media
+ *
+ */
 
 // type to upload media
 // see: https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/media#upload-media
