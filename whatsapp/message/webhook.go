@@ -75,7 +75,7 @@ type WebhookEntryChangesValue struct {
 	MaxDailyConversationPerPhone     int                               `json:"max_daily_conversation_per_phone"`
 	MaxPhoneNumbersPerBusiness       int                               `json:"max_phone_numbers_per_business"`
 	MaxPhoneNumbersPerWaba           int                               `json:"max_phone_numbers_per_waba"`
-	MaxDailyConversationsPerBusiness int                               `json:"max_daily_conversations_per_business"`
+	MaxDailyConversationsPerBusiness json.RawMessage                   `json:"max_daily_conversations_per_business"`
 	WabaInfo                         *WabaInfo                         `json:"waba_info"`
 	StateSync                        []SMBStateSync                    `json:"state_sync"`
 	MessageEchoes                    []WebhookEntryChangesValueMessage `json:"message_echoes"`
@@ -86,10 +86,13 @@ type WebhookEntryChangesValue struct {
 	RequestedVerifiedName            string                            `json:"requested_verified_name"`
 	RejectionReason                  string                            `json:"rejection_reason"`
 	RestrictionInfo                  []RestrictionInfo                 `json:"restriction_info"`
+	BanInfo                          json.RawMessage                   `json:"ban_info"`
+	ViolationInfo                    json.RawMessage                   `json:"violation_info"`
+	DisconnectionInfo                json.RawMessage                   `json:"disconnection_info"`
 	UserPreferences                  []UserPreference                  `json:"user_preferences"`
 }
 type WebhookEntryChangesValueMessage struct {
-	*WHValueMessageBase
+	WHValueMessageBase
 	Context        *WHValueMessageContext     `json:"context"`
 	Text           *WHValueMessageText        `json:"text"`
 	Image          *WHValueMessageImage       `json:"image"`
@@ -143,13 +146,18 @@ type HistoryMetadata struct {
 	ChunkOrder int `json:"chunk_order"`
 	Progress   int `json:"progress"`
 }
+
+// ID is the customer's phone, empty when it is hidden: see HistoryContext.UserID
 type HistoryThread struct {
 	ID       string                            `json:"id"`
 	Messages []WebhookEntryChangesValueMessage `json:"messages"`
 }
 type HistoryContext struct {
-	Status string `json:"status"`
-	FromMe bool   `json:"from_me"`
+	Status       string `json:"status"`
+	FromMe       bool   `json:"from_me"`
+	UserID       string `json:"user_id"`        // BSUID of the customer
+	ParentUserID string `json:"parent_user_id"` // parent BSUID, only if enabled
+	Username     string `json:"username"`
 }
 type HistoryEdit struct {
 	Message           *HistoryEditMessage `json:"message"`
@@ -179,8 +187,9 @@ type StandbyMessageEcho struct {
 
 // account_update ACCOUNT_RESTRICTION
 type RestrictionInfo struct {
-	RestrictionType string `json:"restriction_type"`
-	Expiration      int64  `json:"expiration"`
+	RestrictionType string          `json:"restriction_type"`
+	Expiration      int64           `json:"expiration"`
+	Remediation     json.RawMessage `json:"remediation"`
 }
 
 // user_preferences -- marketing_messages stop/resume

@@ -1,6 +1,7 @@
 /*
  * what the provider posts to the webhook of an rcs agent
- * the types follow google's rcs business messaging (rbm) api
+ * the types follow google's rcs business messaging (rbm) api, not what jio posts:
+ * jio's own webhook shape is in console-server (internal/utility/rcs/webhooks.go)
  * see: https://developers.google.com/business-communications/rcs-business-messaging/guides/integrate/webhooks
  * see: https://developers.google.com/business-communications/rcs-business-messaging/guides/build/messages/receive
  * see: https://developers.google.com/business-communications/rcs-business-messaging/guides/build/events
@@ -128,7 +129,7 @@ type SuggestionResponse struct {
 }
 
 // kind of the suggestion the user tapped
-// the values are those of the 'rcs.suggestion_response_type' enum of the database
+// the values are those the database allows in rcs.ce_suggestion_responses
 type SuggestionResponseType string
 
 const (

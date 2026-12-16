@@ -4,13 +4,13 @@ Go type definitions for the Connectors and Platforms.
 
 ## Installation
 
-Requires Go 1.25+ (see `go.mod`). Latest tag: `v1.0.6`.
+Requires Go 1.25+ (see `go.mod`). The layout below starts at `v1.1.0`; `v1.0.6` and older have the old `facebook/whatsapp/...` import paths.
 
 ```bash
-go get github.com/bitaminco/types@v1.0.6
+go get github.com/bitaminco/types@v1.1.0
 ```
 
-Currently consumed by `console-server`.
+Consumed by `console-server` (all platforms) and `wamd-server` (`core.Platform` values).
 
 ## Overview
 

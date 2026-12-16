@@ -1,5 +1,7 @@
 package whatsapp
 
+import "encoding/json"
+
 /*
  *
  * template - fetch
@@ -153,7 +155,12 @@ type CreateButton struct {
 	Text                 string                      `json:"text,omitempty"`
 	PhoneNumber          string                      `json:"phone_number,omitempty"`
 	URL                  string                      `json:"url,omitempty"`
-	Example              []string                    `json:"example,omitempty"`
+	Example              ButtonExample               `json:"example,omitempty"`
+	FlowID               string                      `json:"flow_id,omitempty"`
+	FlowName             string                      `json:"flow_name,omitempty"`
+	FlowJSON             string                      `json:"flow_json,omitempty"`
+	FlowAction           string                      `json:"flow_action,omitempty"`
+	NavigateScreen       string                      `json:"navigate_screen,omitempty"`
 	AutofillText         string                      `json:"autofill_text,omitempty"`
 	ZeroTapTermsAccepted bool                        `json:"zero_tap_terms_accepted,omitempty"`
 	OTPType              string                      `json:"otp_type,omitempty"`
@@ -161,6 +168,20 @@ type CreateButton struct {
 	SignatureHash        string                      `json:"signature_hash,omitempty"`
 	SupportedApps        []CreateButtonSupportedApps `json:"supported_apps,omitempty"`
 }
+
+// a list, except for COPY_CODE, where meta documents one string
+type ButtonExample []string
+
+// accept a list or one string
+func (e *ButtonExample) UnmarshalJSON(data []byte) error {
+	var one string
+	if json.Unmarshal(data, &one) == nil && string(data) != "null" {
+		*e = ButtonExample{one}
+		return nil
+	}
+	return json.Unmarshal(data, (*[]string)(e))
+}
+
 type CreateButtonSupportedApps struct {
 	PackageName   string `json:"package_name,omitempty"`
 	SignatureHash string `json:"signature_hash,omitempty"`
@@ -190,7 +211,7 @@ type TemplateCreateResponseError struct {
 	Message        string `json:"message"`
 	Type           string `json:"type"`
 	Code           int    `json:"code"`
-	Subcode        int    `json:"subcode"`
+	Subcode        int    `json:"error_subcode"`
 	IsTransient    bool   `json:"is_transient"`
 	ErrorUserTitle string `json:"error_user_title"`
 	ErrorUserMsg   string `json:"error_user_msg"`

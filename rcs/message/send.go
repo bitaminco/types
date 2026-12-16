@@ -4,8 +4,8 @@
  * DELETE /v1/phones/{E.164}/agentMessages/{messageId}?agentId={agent}
  *        (revoke a message that is not delivered yet)
  *
- * the provider is jio, whose api has the shape of google's rcs business
- * messaging (rbm) api; the types follow the rbm reference
+ * the types follow google's rcs business messaging (rbm) reference, not what jio takes:
+ * jio's own send shape is in console-server (internal/utility/rcs)
  * see: https://developers.google.com/business-communications/rcs-business-messaging/reference/rest/v1/phones.agentMessages
  *
  * left out: the fields rbm sets only for phone numbers in the united states
