@@ -63,22 +63,30 @@ type SendComponentInCards struct {
 // parameter type component -- used in both template and regular messages
 // pointer to struct to avoid empty struct in JSON
 type SendParameter struct {
-	Type             string                         `json:"type,omitempty"`
-	ParameterName    string                         `json:"parameter_name,omitempty"`
-	Text             string                         `json:"text,omitempty"`
-	Audio            *SendMedia                     `json:"audio,omitempty"`
-	Document         *SendMedia                     `json:"document,omitempty"`
-	Image            *SendMedia                     `json:"image,omitempty"`
-	Video            *SendMedia                     `json:"video,omitempty"`
-	Sticker          *SendMedia                     `json:"sticker,omitempty"`
-	Currency         *SendCurrency                  `json:"currency,omitempty"`
-	DateTime         *SendDateTime                  `json:"date_time,omitempty"`
-	CouponCode       string                         `json:"coupon_code,omitempty"`
-	Location         *SendLocation                  `json:"location,omitempty"`
-	Action           *SendAction                    `json:"action,omitempty"`
-	Payload          string                         `json:"payload,omitempty"`
-	Product          *SendParameterProduct          `json:"product,omitempty"`
-	LimitedTimeOffer *SendParameterLimitedTimeOffer `json:"limited_time_offer,omitempty"`
+	Type                   string                         `json:"type,omitempty"`
+	ParameterName          string                         `json:"parameter_name,omitempty"`
+	Text                   string                         `json:"text,omitempty"`
+	Audio                  *SendMedia                     `json:"audio,omitempty"`
+	Document               *SendMedia                     `json:"document,omitempty"`
+	Image                  *SendMedia                     `json:"image,omitempty"`
+	Video                  *SendMedia                     `json:"video,omitempty"`
+	Sticker                *SendMedia                     `json:"sticker,omitempty"`
+	Currency               *SendCurrency                  `json:"currency,omitempty"`
+	DateTime               *SendDateTime                  `json:"date_time,omitempty"`
+	CouponCode             string                         `json:"coupon_code,omitempty"`
+	Location               *SendLocation                  `json:"location,omitempty"`
+	Action                 *SendAction                    `json:"action,omitempty"`
+	Payload                string                         `json:"payload,omitempty"`
+	Product                *SendParameterProduct          `json:"product,omitempty"`
+	LimitedTimeOffer       *SendParameterLimitedTimeOffer `json:"limited_time_offer,omitempty"`
+	TapTargetConfiguration []SendTapTarget                `json:"tap_target_configuration,omitempty"`
+	OrderStatus            json.RawMessage                `json:"order_status,omitempty"` // payments
+}
+
+// title shown in place of the url of a template
+type SendTapTarget struct {
+	URL   string `json:"url,omitempty"`
+	Title string `json:"title,omitempty"`
 }
 type SendParameterProduct struct {
 	ProductRetailerID string `json:"product_retailer_id,omitempty"`
@@ -257,11 +265,12 @@ type SendReplyContext struct {
 // number); if both are set, To takes precedence, so callers wanting BSUID routing
 // must omit To. Not honored for authentication-category templates, which require To.
 type SendBase struct {
-	MessagingProduct string `json:"messaging_product"`
-	RecipientType    string `json:"recipient_type,omitempty"`
-	To               string `json:"to,omitempty"`
-	Recipient        string `json:"recipient,omitempty"`
-	Type             string `json:"type"`
+	MessagingProduct      string `json:"messaging_product"`
+	RecipientType         string `json:"recipient_type,omitempty"`
+	To                    string `json:"to,omitempty"`
+	Recipient             string `json:"recipient,omitempty"`
+	RecipientIdentityHash string `json:"recipient_identity_key_hash,omitempty"` // only if the identity change check is enabled
+	Type                  string `json:"type"`
 }
 
 /*
@@ -284,6 +293,8 @@ type SendAction struct {
 	Cards                      []SendInteractiveCard `json:"cards,omitempty"`
 	FlowToken                  string                `json:"flow_token,omitempty"`       // template flow button
 	FlowActionData             json.RawMessage       `json:"flow_action_data,omitempty"` // template flow button
+	OrderDetails               json.RawMessage       `json:"order_details,omitempty"`    // payments
+	PaymentRequest             json.RawMessage       `json:"payment_request,omitempty"`  // payments
 }
 type SendInteractiveCard struct {
 	CardIndex int         `json:"card_index"`
@@ -316,8 +327,9 @@ type SendActionParametersSavedAddresses struct {
 	Value *SendActionAddressParameters `json:"value,omitempty"`
 }
 type SendActionButtons struct {
-	Type  string                  `json:"type,omitempty"`
-	Reply *SendActionButtonsReply `json:"reply,omitempty"`
+	Type       string                  `json:"type,omitempty"`
+	Reply      *SendActionButtonsReply `json:"reply,omitempty"`
+	QuickReply *SendActionButtonsReply `json:"quick_reply,omitempty"` // carousel cards
 }
 type SendActionButtonsReply struct {
 	ID    string `json:"id,omitempty"`
@@ -407,9 +419,10 @@ type SendResponseSuccess struct {
 	Messages         []SendResponseSuccessMessages `json:"messages"`
 }
 type SendResponseSuccessContacts struct {
-	Input      string `json:"input"`
-	UserID     string `json:"user_id"` // BSUID
-	WhatsAppID string `json:"wa_id"`
+	Input        string `json:"input"`
+	UserID       string `json:"user_id"`        // BSUID
+	ParentUserID string `json:"parent_user_id"` // parent BSUID, only if enabled
+	WhatsAppID   string `json:"wa_id"`
 }
 type SendResponseSuccessMessages struct {
 	ID            string `json:"id"`

@@ -94,6 +94,70 @@ type WebhookEntryChangesValue struct {
 	ViolationInfo                    json.RawMessage                          `json:"violation_info"`
 	DisconnectionInfo                json.RawMessage                          `json:"disconnection_info"`
 	UserPreferences                  []UserPreference                         `json:"user_preferences"`
+	OldLimit                         string                                   `json:"old_limit"`
+
+	// account_alerts
+	EntityType string     `json:"entity_type"`
+	EntityID   string     `json:"entity_id"`
+	AlertInfo  *AlertInfo `json:"alert_info"`
+
+	// account_update
+	Country                          string                            `json:"country"`
+	PhoneNumber                      string                            `json:"phone_number"`
+	AuthInternationalRateEligibility *AuthInternationalRateEligibility `json:"auth_international_rate_eligibility"`
+	VolumeTierInfo                   *VolumeTierInfo                   `json:"volume_tier_info"`
+	ServicePricingPolicyInfo         *ServicePricingPolicyInfo         `json:"service_pricing_policy_info"`
+	PartnerClientCertificationInfo   *PartnerClientCertificationInfo   `json:"partner_client_certification_info"`
+
+	// automatic_events
+	AutomaticEvents []AutomaticEvent `json:"automatic_events"`
+
+	// messaging_handovers
+	Type          string             `json:"type"`
+	Timestamp     string             `json:"timestamp"`
+	Sender        *HandoverSender    `json:"sender"`
+	Recipient     *HandoverRecipient `json:"recipient"`
+	ControlPassed *HandoverControl   `json:"control_passed"`
+	ControlTaken  *HandoverControl   `json:"control_taken"`
+
+	// messages, with Meta's summary of the conversation
+	ConversationContext *HandoverConversationContext `json:"conversation_context"`
+
+	// messages, on a click or a page view of a marketing message
+	UserActions json.RawMessage `json:"user_actions"`
+
+	// business_username_updates
+	Username string `json:"username"`
+	Context  string `json:"context"`
+
+	// template_correct_category_detection
+	Category string `json:"category"`
+
+	// message_template_components_update
+	MessageTemplateTitle   string                    `json:"message_template_title"`
+	MessageTemplateElement string                    `json:"message_template_element"`
+	MessageTemplateFooter  string                    `json:"message_template_footer"`
+	MessageTemplateButtons []TemplateComponentButton `json:"message_template_buttons"`
+
+	// message_template_optimization_spec_update
+	PricingMode         string                    `json:"pricing_mode"`
+	OptimizationSpec    *TemplateOptimizationSpec `json:"optimization_spec"`
+	MutationTimestampMS int64                     `json:"mutation_timestamp_ms"`
+
+	// partner_solutions
+	SolutionID     string `json:"solution_id"`
+	SolutionStatus string `json:"solution_status"`
+
+	// payment_configuration_update
+	ConfigurationName string `json:"configuration_name"`
+	ProviderName      string `json:"provider_name"`
+	ProviderMID       string `json:"provider_mid"`
+	Status            string `json:"status"`
+	CreatedTimestamp  int64  `json:"created_timestamp"`
+	UpdatedTimestamp  int64  `json:"updated_timestamp"`
+
+	// security, only on a pin reset request
+	Requester string `json:"requester"`
 }
 type WebhookEntryChangesValueMessage struct {
 	*components.WHValueMessageBase
@@ -125,6 +189,8 @@ type WabaInfo struct {
 	OwnerBusinessID            *string   `json:"owner_business_id"`
 	SolutionID                 *string   `json:"solution_id"`
 	SolutionPartnerBusinessIDs *[]string `json:"solution_partner_business_ids"`
+	AdAccountLinked            *string   `json:"ad_account_linked"`
+	AdAccountID                *string   `json:"ad_account_id"` // same id, on some pages of Meta's docs
 }
 type SMBStateSync struct {
 	Type     string                `json:"type"`
@@ -133,9 +199,12 @@ type SMBStateSync struct {
 	Metadata *SMBStateSyncMetadata `json:"metadata"`
 }
 type SMBStateSyncContact struct {
-	FullName    string `json:"full_name"`
-	FirstName   string `json:"first_name"`
-	PhoneNumber string `json:"phone_number"`
+	FullName     string `json:"full_name"`
+	FirstName    string `json:"first_name"`
+	PhoneNumber  string `json:"phone_number"`   // empty when hidden
+	UserID       string `json:"user_id"`        // BSUID
+	ParentUserID string `json:"parent_user_id"` // parent BSUID, only if enabled
+	Username     string `json:"username"`
 }
 type SMBStateSyncMetadata struct {
 	Timestamp string `json:"timestamp"`
@@ -151,10 +220,17 @@ type HistoryMetadata struct {
 	Progress   int `json:"progress"`
 }
 
-// ID is the customer's phone, empty when it is hidden: see HistoryContext.UserID
+// ID is the customer's phone, empty when it is hidden: see Context.UserID
 type HistoryThread struct {
 	ID       string                            `json:"id"`
+	Context  *HistoryThreadContext             `json:"context"`
 	Messages []WebhookEntryChangesValueMessage `json:"messages"`
+}
+type HistoryThreadContext struct {
+	WaID         string `json:"wa_id"`          // empty when hidden
+	UserID       string `json:"user_id"`        // BSUID
+	ParentUserID string `json:"parent_user_id"` // parent BSUID, only if enabled
+	Username     string `json:"username"`
 }
 type HistoryContext struct {
 	Status       string `json:"status"`
@@ -168,9 +244,12 @@ type HistoryEdit struct {
 	OriginalMessageID string              `json:"original_message_id"`
 }
 type HistoryEditMessage struct {
-	Text    *components.WHValueMessageText    `json:"text"`
-	Type    string                            `json:"type"`
-	Context *components.WHValueMessageContext `json:"context"`
+	Text     *components.WHValueMessageText     `json:"text"`
+	Image    *components.WHValueMessageImage    `json:"image"`
+	Video    *components.WHValueMessageVideo    `json:"video"`
+	Document *components.WHValueMessageDocument `json:"document"`
+	Type     string                             `json:"type"`
+	Context  *components.WHValueMessageContext  `json:"context"`
 }
 
 // standby -- traffic while Meta Business Agent holds thread control

@@ -55,6 +55,12 @@ type ESMessageEventData struct {
 	DatasetIDs          []string `json:"dataset_ids"`
 	CatalogIDs          []string `json:"catalog_ids"`
 	InstagramAccountIDs []string `json:"instagram_account_ids"`
+	WabaIDs             []string `json:"waba_ids"`
+
+	// version 5, which has no waba_id
+	IsOnBizApp          bool     `json:"is_on_biz_app"`
+	MessagingAccountIDs []string `json:"messaging_account_ids"`
+	PrimaryWaacIDs      []string `json:"primary_waac_ids"` // empty until Meta gives out WhatsApp account ids
 }
 
 // coexistence account -smb app data sync response

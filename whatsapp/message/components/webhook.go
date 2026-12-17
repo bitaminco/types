@@ -31,6 +31,7 @@ type WHValueError struct {
 	Code      int               `json:"code"`
 	Title     string            `json:"title"`
 	Message   string            `json:"message"`
+	Href      string            `json:"href"`
 	ErrorData *WHValueErrorData `json:"error_data"`
 }
 type WHValueErrorData struct {
@@ -55,6 +56,19 @@ type WHValueStatus struct {
 	Conversation          *WHValueStatusConversation `json:"conversation"`
 	Pricing               *WHValueStatusPricing      `json:"pricing"`
 	Errors                []WHValueStatusErrors      `json:"errors"`
+	Type                  string                     `json:"type"` // "call" on field calls
+	RecipientIdentityHash string                     `json:"recipient_identity_key_hash"`
+	TemplateID            string                     `json:"template_id"` // direct send
+	Context               *WHValueStatusContext      `json:"context"`
+	Payment               json.RawMessage            `json:"payment"` // type payment
+}
+
+// campaign of an optimized marketing template
+type WHValueStatusContext struct {
+	MessageTemplateID string `json:"message_template_id"`
+	CampaignID        string `json:"campaign_id"`
+	AdSetID           string `json:"adset_id"`
+	AdID              string `json:"ad_id"`
 }
 type WHValueStatusConversation struct {
 	ID                  string                           `json:"id"`
@@ -69,6 +83,7 @@ type WHValueStatusPricing struct {
 	Category     string `json:"category"`
 	PricingModel string `json:"pricing_model"`
 	Type         string `json:"type"`
+	Subtype      string `json:"subtype"`
 }
 type WHValueStatusErrors struct {
 	Code      int                      `json:"code"`
@@ -186,6 +201,8 @@ type WHValueMessageInteractive struct {
 	ListReply           *WHValueMessageInteractiveListReply   `json:"list_reply"`
 	NFMReply            *WHValueMessageInteractiveNFMReply    `json:"nfm_reply"`
 	CallPermissionReply json.RawMessage                       `json:"call_permission_reply"`
+	Product             json.RawMessage                       `json:"product"`
+	PaymentMethod       json.RawMessage                       `json:"payment_method"`
 }
 type WHValueMessageInteractiveButtonReply struct {
 	ID    string `json:"id"`
@@ -295,6 +312,7 @@ type WHValueMessageReferral struct {
 	VideoURL       string                                `json:"video_url"`
 	ThumbnailURL   string                                `json:"thumbnail_url"`
 	CTWACLID       string                                `json:"ctwa_clid"`
+	Ref            string                                `json:"ref"`
 	WelcomeMessage *WHValueMessageReferralWelcomeMessage `json:"welcome_message"`
 }
 type WHValueMessageReferralWelcomeMessage struct {
@@ -370,10 +388,12 @@ type WHValueTemplateDisableInfo struct {
 }
 
 // template other info
-// only included if template locked or unlocked
+// only included if template locked or unlocked, or its campaign delivery changed
 type WHValueTemplateOtherInfo struct {
-	Title       string `json:"title"`
-	Description string `json:"description"`
+	Title               string   `json:"title"`
+	Description         string   `json:"description"`
+	State               string   `json:"state"`
+	DeliverySubstatuses []string `json:"delivery_substatuses"`
 }
 
 // template rejection info

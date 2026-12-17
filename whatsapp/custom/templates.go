@@ -68,6 +68,9 @@ type CreateBase struct {
 	LibraryTemplateName        string                              `json:"library_template_name,omitempty"`
 	LibraryTemplateButtonInput []CreateLibraryTemplateButtonInputs `json:"library_template_button_inputs,omitempty"`
 	LibraryTemplateBodyInputs  []CreateLibraryTemplateBodyInputs   `json:"library_template_body_inputs,omitempty"`
+	DisplayFormat              string                              `json:"display_format,omitempty"` // ORDER_DETAILS
+	ProductSetID               string                              `json:"product_set_id,omitempty"`
+	OptimizationSpec           json.RawMessage                     `json:"optimization_spec,omitempty"` // marketing budget, schedule and audience
 }
 
 // component with card
@@ -171,6 +174,28 @@ type CreateButton struct {
 	PackageName          string                      `json:"package_name,omitempty"`
 	SignatureHash        string                      `json:"signature_hash,omitempty"`
 	SupportedApps        []CreateButtonSupportedApps `json:"supported_apps,omitempty"`
+	ParamName            string                      `json:"param_name,omitempty"`
+	AppDeepLink          *CreateButtonAppDeepLink    `json:"app_deep_link,omitempty"`
+	BookingURL           *CreateButtonBookingURL     `json:"booking_url,omitempty"`
+	BookingManagementURL *CreateButtonBookingURL     `json:"booking_management_url,omitempty"`
+	Notes                *CreateButtonNotes          `json:"notes,omitempty"`           // booking status button
+	PaymentSetting       json.RawMessage             `json:"payment_setting,omitempty"` // payments
+}
+type CreateButtonAppDeepLink struct {
+	MetaAppID                   json.RawMessage `json:"meta_app_id,omitempty"` // a number, kept as sent
+	AndroidDeepLink             string          `json:"android_deep_link,omitempty"`
+	AndroidFallbackPlaystoreURL string          `json:"android_fallback_playstore_url,omitempty"`
+}
+type CreateButtonBookingURL struct {
+	URL     string   `json:"url,omitempty"`
+	Example []string `json:"example,omitempty"`
+}
+type CreateButtonNotes struct {
+	Text    string                    `json:"text,omitempty"`
+	Example *CreateButtonNotesExample `json:"example,omitempty"`
+}
+type CreateButtonNotesExample struct {
+	NotesNamedParams []ExampleTextNamedParams `json:"notes_named_params,omitempty"`
 }
 
 // a list, except for COPY_CODE, where meta documents one string
